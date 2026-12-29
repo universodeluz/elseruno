@@ -1,353 +1,83 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jerarquía de Seres de Luz | El Ser Uno</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --gold:#d4af37;
-    --gold-soft:#e9cf7a;
-    --violet:#7b4fd1;
-    --violet-deep:#3a1f6b;
-    --bg-0:#0a0714;
-    --bg-1:#120b25;
-    --bg-2:#1a1032;
-    --ink:#ece6f5;
-    --ink-dim:#b8aed0;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:
-      radial-gradient(ellipse at 20% 0%, rgba(123,79,209,0.25), transparent 55%),
-      radial-gradient(ellipse at 80% 100%, rgba(212,175,55,0.12), transparent 50%),
-      var(--bg-0);
-    color:var(--ink);
-    font-family:'Cormorant Garamond', serif;
-    font-size:19px;
-    line-height:1.65;
-    min-height:100vh;
-  }
-  .stars{
-    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, #fff, transparent),
-      radial-gradient(1px 1px at 80% 10%, #fff, transparent),
-      radial-gradient(1px 1px at 50% 60%, #fff, transparent),
-      radial-gradient(1px 1px at 30% 80%, #fff, transparent),
-      radial-gradient(1px 1px at 90% 70%, #fff, transparent),
-      radial-gradient(1px 1px at 65% 30%, #fff, transparent);
-    background-repeat:repeat; background-size:300px 300px;
-  }
-  header{
-    position:relative; z-index:1;
-    text-align:center;
-    padding:64px 20px 40px;
-    border-bottom:1px solid rgba(212,175,55,0.25);
-  }
-  .eyebrow{
-    font-family:'Cinzel Decorative', serif;
-    font-size:12px; letter-spacing:0.35em; text-transform:uppercase;
-    color:var(--gold-soft); opacity:0.85; margin-bottom:14px;
-  }
-  h1{
-    font-family:'Cinzel Decorative', serif;
-    font-weight:700;
-    font-size:clamp(28px,5vw,46px);
-    margin:0 0 14px;
-    background:linear-gradient(120deg, var(--gold-soft), #fff 40%, var(--violet) 90%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 0 40px rgba(212,175,55,0.2);
-  }
-  .subtitle{
-    color:var(--ink-dim);
-    font-size:19px;
-    font-style:italic;
-    max-width:640px;
-    margin:0 auto;
-  }
-  main{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:50px 20px 100px;}
-
-  .stream{
-    position:relative;
-    margin-left:26px;
-    border-left:1px solid rgba(212,175,55,0.3);
-    padding-left:36px;
-  }
-
-  .level{
-    position:relative;
-    margin-bottom:38px;
-    background:linear-gradient(160deg, var(--bg-2), var(--bg-1));
-    border:1px solid rgba(123,79,209,0.35);
-    border-radius:4px;
-    padding:26px 28px 24px;
-    transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
-  }
-  .level:hover{
-    border-color:var(--gold);
-    transform:translateX(4px);
-    box-shadow:0 0 30px rgba(212,175,55,0.08);
-  }
-  .level::before{
-    content:attr(data-n);
-    position:absolute;
-    left:-58px; top:24px;
-    width:36px; height:36px;
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Cinzel Decorative', serif;
-    font-size:14px;
-    color:var(--bg-0);
-    background:radial-gradient(circle at 30% 30%, var(--gold-soft), var(--gold) 70%);
-    box-shadow:0 0 16px rgba(212,175,55,0.5);
-  }
-  .level h2{
-    font-family:'Cinzel Decorative', serif;
-    font-size:22px;
-    font-weight:700;
-    margin:0 0 4px;
-    color:var(--gold-soft);
-    letter-spacing:0.01em;
-  }
-  .level .tag{
-    display:inline-block;
-    font-size:13px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--violet);
-    opacity:0.9;
-    margin-bottom:12px;
-  }
-  .level p{margin:0; color:var(--ink);}
-  .level .func{
-    margin-top:14px;
-    padding-top:12px;
-    border-top:1px dashed rgba(212,175,55,0.2);
-    font-size:16px;
-    color:var(--ink-dim);
-  }
-  .level .func b{color:var(--gold-soft); font-weight:600;}
-
-  .func-block{
-    max-width:900px;
-    margin:60px auto 0;
-    padding:0 20px;
-  }
-  .func-block h3{
-    font-family:'Cinzel Decorative', serif;
-    text-align:center;
-    color:var(--gold-soft);
-    font-size:24px;
-    margin-bottom:28px;
-  }
-  .func-grid{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-  }
-  .func-card{
-    background:linear-gradient(160deg, var(--bg-2), var(--bg-1));
-    border:1px solid rgba(212,175,55,0.2);
-    border-radius:4px;
-    overflow:hidden;
-    transition:border-color .3s ease;
-  }
-  .func-card[open]{border-color:rgba(212,175,55,0.45);}
-  .func-card summary{
-    list-style:none;
-    cursor:pointer;
-    padding:18px 22px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    font-family:'Cinzel Decorative', serif;
-    font-size:16px;
-    color:var(--gold-soft);
-  }
-  .func-card summary::-webkit-details-marker{display:none;}
-  .func-card summary .ico{font-size:22px;}
-  .func-card summary .chev{
-    margin-left:auto;
-    font-size:13px;
-    color:var(--violet);
-    transition:transform .3s ease;
-  }
-  .func-card[open] summary .chev{transform:rotate(180deg);}
-  .func-card .func-body{
-    padding:0 22px 20px 58px;
-    color:var(--ink-dim);
-    font-size:17px;
-    line-height:1.6;
-  }
-
-  .links{
-    max-width:900px; margin:70px auto 0; padding:0 20px;
-    display:grid; grid-template-columns:1fr 1fr; gap:18px;
-  }
-  @media (max-width:640px){ .links{grid-template-columns:1fr;} .stream{margin-left:12px; padding-left:26px;} .level::before{left:-46px; width:30px; height:30px; font-size:12px;} }
-  .cross-link{
-    display:block;
-    text-decoration:none;
-    background:linear-gradient(160deg, var(--bg-2), var(--bg-1));
-    border:1px solid rgba(123,79,209,0.4);
-    border-radius:4px;
-    padding:22px 24px;
-    transition:border-color .3s, transform .3s;
-  }
-  .cross-link:hover{border-color:var(--gold); transform:translateY(-3px);}
-  .cross-link .eyebrow-sm{
-    font-family:'Cinzel Decorative', serif;
-    font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
-    color:var(--violet); display:block; margin-bottom:8px;
-  }
-  .cross-link .title-sm{
-    font-family:'Cinzel Decorative', serif;
-    color:var(--gold-soft); font-size:17px; display:block; margin-bottom:6px;
-  }
-  .cross-link .desc-sm{color:var(--ink-dim); font-size:15px; font-style:italic;}
-
-  footer{
-    position:relative; z-index:1;
-    text-align:center;
-    padding:50px 20px 70px;
-    color:var(--ink-dim);
-    font-size:14px;
-    font-style:italic;
-    border-top:1px solid rgba(212,175,55,0.15);
-    margin-top:40px;
-  }
-  .back{
-    display:inline-block; margin-bottom:18px;
-    color:var(--gold-soft); text-decoration:none; font-size:15px; letter-spacing:0.05em;
-  }
-  .back:hover{text-decoration:underline;}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jerarquía de Seres de Luz | El Ser Uno</title>
+  <meta name="description" content="Dimensiones, tipos y funciones de las jerarquías de luz — contraparte de la jerarquía de oscuridad.">
+  <meta property="og:title" content="Jerarquía de Seres de Luz | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/jerarquia_seres_luz.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .nivel{background:rgba(10,14,39,0.5);border:1px solid var(--nebula-violet);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:1.5rem;margin:1.5rem 0;}
+    .nivel h3{color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:1.3rem;margin-bottom:0.8rem;}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+  </style>
 </head>
 <body>
-<div class="stars"></div>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
+  <main>
+    <h1 class="articulo-titulo">Jerarquía de Seres de Luz</h1>
+    <p class="articulo-subtitulo">Dimensiones, tipos y funciones de las jerarquías de luz</p>
+    <article class="contenido">
+      <p>La <strong>Jerarquía de Seres de Luz</strong> es la contraparte directa de la jerarquía de oscuridad. Es la estructura organizada de entidades lumínicas que sostienen el orden cósmico, acompañan la ascensión de Gaia y protegen a los Seres de Luz encarnados en misión.</p>
 
-<header>
-  <div class="eyebrow">El Ser Uno · Jerarquías y Seres</div>
-  <h1>Jerarquía de los Seres de Luz</h1>
-  <p class="subtitle">Nueve niveles de la corriente luminosa, desde la fuente crística hasta su expresión encarnada en la Tierra.</p>
-</header>
+      <h2>Estructura por Dimensiones</h2>
+      <div class="nivel"><h3>Dimensión 5 — Transición</h3><p>Nivel de conciencia donde opera la humanidad en proceso de ascensión. Seres de luz en formación, guías personales y maestros ascendidos de reciente graduación acompañan desde aquí.</p></div>
+      <div class="nivel"><h3>Dimensión 6 — Servicio Activo</h3><p>Seres de luz que coordinan equipos de acompañamiento planetario. Desde aquí operan muchas de las civilizaciones estelares aliadas: Pleyadianos, Sirianos positivos, Arcturianos.</p></div>
+      <div class="nivel"><h3>Dimensión 7 — Coordinación Galáctica</h3><p>Nivel de los Eloín menores y coordinadores galácticos. Supervisan procesos planetarios completos y sostienen las rejillas de luz.</p></div>
+      <div class="nivel"><h3>Dimensión 8 — Logos Planetario</h3><p>Residencia del Logos Planetario de Gaia y seres de altísima jerarquía que encarnan la voluntad del Padre Creador para un planeta específico.</p></div>
+      <div class="nivel"><h3>Dimensión 9 — Rayo Crístico</h3><p>Cúspide de la jerarquía de luz manifestada. Desde aquí se emite el Rayo Crístico, la frecuencia madre que sostiene todo el orden lumínico.</p></div>
 
-<main>
-  <div class="stream">
+      <h2>Funciones Principales</h2>
+      <ul>
+        <li><strong>Acompañamiento:</strong> Guían a los Seres de Luz encarnados en su proceso de despertar y misión.</li>
+        <li><strong>Protección:</strong> Contrarrestan los ataques de la jerarquía de oscuridad mediante escudos de luz.</li>
+        <li><strong>Transmisión:</strong> Canalizan frecuencias, códigos y activaciones hacia la Tierra.</li>
+        <li><strong>Sostén planetario:</strong> Mantienen las rejillas de luz que permiten la ascensión de Gaia.</li>
+        <li><strong>Discernimiento:</strong> Ayudan a distinguir entre luz verdadera y luz falsa (Manto de Luz Falso).</li>
+      </ul>
 
-    <div class="level" data-n="1">
-      <h2>Eloín</h2>
-      <span class="tag">Fuente crística primordial</span>
-      <p>No es un ser individualizado, sino el principio unificador del que emanan todas las jerarquías de luz. Punto de origen vibracional del que se despliega toda la corriente crística.</p>
-      <div class="func"><b>Función:</b> origen y sostén último de la corriente de luz.</div>
-    </div>
-
-    <div class="level" data-n="2">
-      <h2>Logos Planetario</h2>
-      <span class="tag">Conciencia rectora planetaria</span>
-      <p>Administra la evolución de un planeta completo. Cada planeta habitado posee su propio Logos, que coordina las corrientes de vida y el plan evolutivo colectivo de sus habitantes.</p>
-      <div class="func"><b>Función:</b> dirección evolutiva y equilibrio energético del planeta.</div>
-    </div>
-
-    <div class="level" data-n="3">
-      <h2>Ayaplianos</h2>
-      <span class="tag">Guías estelares avanzados</span>
-      <p>Seres de luz pertenecientes a civilizaciones estelares avanzadas. Actúan como custodios técnico-espirituales, vinculados con contactos, transmisión de conocimiento y asistencia en saltos evolutivos de conciencia.</p>
-      <div class="func"><b>Función:</b> transmisión de conocimiento y asistencia evolutiva.</div>
-    </div>
-
-    <div class="level" data-n="4">
-      <h2>Portadores del Rayo Crístico</h2>
-      <span class="tag">Puentes energéticos</span>
-      <p>Seres —encarnados o no— que canalizan directamente la energía crística hacia la Tierra, sirviendo de puente entre los niveles superiores y la humanidad.</p>
-      <div class="func"><b>Func:</b> canalización directa de energía crística.</div>
-    </div>
-
-    <div class="level" data-n="5">
-      <h2>Maestros Ascendidos</h2>
-      <span class="tag">Guías desde planos superiores</span>
-      <p>Almas que completaron su ciclo evolutivo terrestre y ahora sirven como guías desde planos superiores, sosteniendo la enseñanza y el acompañamiento espiritual de la humanidad.</p>
-      <div class="func"><b>Función:</b> enseñanza y guía espiritual post-encarnación.</div>
-    </div>
-
-    <div class="level" data-n="6">
-      <h2>Jerarquía Angélica</h2>
-      <span class="tag">Arcángeles · Ángeles · Huestes</span>
-      <p>Estructura de tres niveles: Arcángeles con función macro (protección, sanación, transmutación), ángeles guardianes con función individual, y huestes angélicas especializadas en tareas específicas.</p>
-      <div class="func"><b>Función:</b> protección, sanación y transmutación a distintas escalas.</div>
-    </div>
-
-    <div class="level" data-n="7">
-      <h2>Devas y Espíritus de la Naturaleza</h2>
-      <span class="tag">Custodios elementales</span>
-      <p>Custodios de los reinos elemental, vegetal y mineral. Sostienen la infraestructura energética de la biosfera y median entre el mundo físico y el sutil.</p>
-      <div class="func"><b>Función:</b> sostén energético de la biosfera.</div>
-    </div>
-
-    <div class="level" data-n="8">
-      <h2>Seres Humanos de Luz Encarnados</h2>
-      <span class="tag">Misión en cuerpo físico</span>
-      <p>Almas de alta vibración encarnadas en cuerpo físico con una misión específica en la Tierra. Portan dones particulares según su linaje y propósito evolutivo.</p>
-      <div class="func"><b>Función:</b> anclaje de luz y servicio directo en el plano terrestre.</div>
-    </div>
-
-    <div class="level" data-n="9">
-      <h2>Guías de Encarnación y Custodios Akáshicos</h2>
-      <span class="tag">Acompañamiento y memoria del alma</span>
-      <p>Seres asignados a acompañar los procesos individuales de vida de cada alma y a sostener los registros akáshicos donde queda inscrita su historia evolutiva.</p>
-      <div class="func"><b>Función:</b> acompañamiento personal y custodia de la memoria akáshica.</div>
-    </div>
-
-  </div>
-
-  <div class="func-block">
-    <h3>Clasificación por Función</h3>
-    <div class="func-grid">
-      <details class="func-card">
-        <summary><span class="ico">🛡️</span> Protectores / guardianes energéticos <span class="chev">▾</span></summary>
-        <div class="func-body">Seres cuya función central es resguardar el campo áurico y los espacios sagrados de interferencias, entidades oscuras o fugas energéticas. Actúan como escudo activo, tanto a nivel individual (guardianes personales) como colectivo (protección de linajes, templos o comunidades).</div>
-      </details>
-      <details class="func-card">
-        <summary><span class="ico">✨</span> Sanadores <span class="chev">▾</span></summary>
-        <div class="func-body">Canalizan energía restauradora hacia cuerpos físicos, emocionales y sutiles. Trabajan reparando fisuras áuricas, disolviendo implantes y restableciendo la coherencia vibracional tras un ataque energético o un proceso de desgaste kármico.</div>
-      </details>
-      <details class="func-card">
-        <summary><span class="ico">📡</span> Mensajeros / comunicadores <span class="chev">▾</span></summary>
-        <div class="func-body">Transmiten información entre planos —de lo superior a lo terrestre y viceversa—. Son quienes activan intuiciones, sincronicidades y señales (incluyendo fenómenos como las horas espejo) para guiar decisiones y despertar conciencia.</div>
-      </details>
-      <details class="func-card">
-        <summary><span class="ico">🕯️</span> Guías de encarnación <span class="chev">▾</span></summary>
-        <div class="func-body">Acompañan el trayecto vital de un alma desde antes de nacer, ayudando a sostener el plan evolutivo elegido. Intervienen en momentos clave de elección, crisis o expansión de conciencia.</div>
-      </details>
-      <details class="func-card">
-        <summary><span class="ico">📜</span> Custodios de registros akáshicos <span class="chev">▾</span></summary>
-        <div class="func-body">Resguardan la memoria vibracional de cada alma y de la humanidad colectiva. Facilitan el acceso a esos registros durante regresiones, sesiones akáshicas o procesos de sanación de patrones repetitivos.</div>
-      </details>
-    </div>
-  </div>
-
-  <div class="links">
-    <a class="cross-link" href="dones_seres_luz_encarnados.html">
-      <span class="eyebrow-sm">Relacionado</span>
-      <span class="title-sm">Dones de los Seres de Luz Encarnados</span>
-      <span class="desc-sm">49 categorías · 147 dones asociados al nivel 8 de esta jerarquía.</span>
-    </a>
-    <a class="cross-link" href="jerarquia_seres_oscuridad.html">
-      <span class="eyebrow-sm">Contraparte</span>
-      <span class="title-sm">Jerarquía de Seres de Oscuridad</span>
-      <span class="desc-sm">La corriente opuesta: niveles D-1 a D-8/9.</span>
-    </a>
-  </div>
-</main>
-
-<footer>
-  <a class="back" href="index.html">← Volver a la biblioteca</a>
-  <div>El Ser Uno · Biblioteca Esotérica</div>
-</footer>
-
+      <h2>Alianzas Protectoras</h2>
+      <p>Los Seres de Luz en misión cuentan con una alianza protectora compuesta por:</p>
+      <ul>
+        <li><strong>Eloín:</strong> Seres de altísima jerarquía que sostienen el orden cósmico.</li>
+        <li><strong>Logos Planetario:</strong> Conciencia del planeta que coordina la ascensión de Gaia.</li>
+        <li><strong>Rayo Crístico:</strong> Frecuencia madre que actúa como protocolo defensivo transversal.</li>
+        <li><strong>Ayaplianos:</strong> Civilización de luz de acompañamiento directo y transmisión de códigos.</li>
+      </ul>
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
