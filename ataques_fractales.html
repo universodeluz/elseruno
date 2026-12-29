@@ -1,458 +1,84 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ataques Fractales | El Ser Uno</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --gold:#9fc9ff;
-    --violet:#1e3a68;
-    --bg1:#0a0812;
-    --bg2:#120c1f;
-    --card:#161029;
-    --text:#e9e2d8;
-    --text-dim:#b8aec2;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    font-family:'Cormorant Garamond', serif;
-    background:radial-gradient(ellipse at top, var(--bg2), var(--bg1) 70%);
-    color:var(--text);
-    min-height:100vh;
-    padding-bottom:80px;
-  }
-  header{
-    text-align:center;
-    padding:60px 20px 30px;
-    border-bottom:1px solid rgba(212,175,106,0.25);
-    background:
-      radial-gradient(circle at 20% 20%, rgba(125,91,166,0.15), transparent 40%),
-      radial-gradient(circle at 80% 10%, rgba(212,175,106,0.12), transparent 40%);
-  }
-  h1{
-    font-family:'Cinzel Decorative', serif;
-    font-weight:700;
-    font-size:2.4rem;
-    color:var(--gold);
-    letter-spacing:1px;
-    margin:0 0 10px;
-    text-shadow:0 0 20px rgba(212,175,106,0.35);
-  }
-  .subtitle{
-    font-size:1.3rem;
-    color:var(--text-dim);
-    font-style:italic;
-    max-width:700px;
-    margin:0 auto;
-  }
-  .nav-back{
-    display:inline-block;
-    margin-top:18px;
-    color:var(--violet);
-    text-decoration:none;
-    font-size:1.05rem;
-    border:1px solid rgba(125,91,166,0.4);
-    padding:6px 18px;
-    border-radius:20px;
-    transition:all .3s;
-  }
-  .nav-back:hover{
-    background:rgba(125,91,166,0.15);
-    color:var(--gold);
-    border-color:var(--gold);
-  }
-  .container{
-    max-width:920px;
-    margin:0 auto;
-    padding:0 20px;
-  }
-  .search-wrap{
-    position:sticky;
-    top:0;
-    z-index:20;
-    background:linear-gradient(var(--bg1) 80%, transparent);
-    padding:20px 0 10px;
-  }
-  #search{
-    width:100%;
-    padding:14px 20px;
-    border-radius:30px;
-    border:1px solid rgba(212,175,106,0.4);
-    background:var(--card);
-    color:var(--text);
-    font-family:'Cormorant Garamond', serif;
-    font-size:1.15rem;
-    outline:none;
-  }
-  #search:focus{
-    border-color:var(--gold);
-    box-shadow:0 0 15px rgba(212,175,106,0.25);
-  }
-  .disclaimer{
-    background:rgba(125,91,166,0.12);
-    border:1px solid rgba(125,91,166,0.35);
-    border-radius:14px;
-    padding:18px 22px;
-    margin:25px 0;
-    font-size:1.05rem;
-    color:var(--text-dim);
-    line-height:1.6;
-  }
-  .disclaimer strong{color:var(--gold);}
-  .section-title{
-    font-family:'Cinzel Decorative', serif;
-    color:var(--violet);
-    font-size:1.4rem;
-    margin:45px 0 18px;
-    padding-bottom:8px;
-    border-bottom:1px solid rgba(125,91,166,0.3);
-  }
-  .card{
-    background:var(--card);
-    border:1px solid rgba(212,175,106,0.22);
-    border-radius:16px;
-    margin-bottom:16px;
-    overflow:hidden;
-    transition:border-color .3s;
-  }
-  .card:hover{border-color:rgba(212,175,106,0.5);}
-  .card-head{
-    padding:18px 24px;
-    cursor:pointer;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-  }
-  .card-head h3{
-    margin:0;
-    font-family:'Cinzel Decorative', serif;
-    font-size:1.1rem;
-    color:var(--gold);
-    font-weight:400;
-  }
-  .card-head .num{
-    color:var(--violet);
-    font-size:0.95rem;
-    margin-right:10px;
-  }
-  .arrow{
-    color:var(--violet);
-    font-size:1.3rem;
-    transition:transform .3s;
-    flex-shrink:0;
-  }
-  .card.open .arrow{transform:rotate(180deg);}
-  .card-body{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .4s ease;
-    padding:0 24px;
-  }
-  .card.open .card-body{
-    max-height:600px;
-    padding:0 24px 22px;
-  }
-  .card-body p{
-    line-height:1.65;
-    font-size:1.12rem;
-    color:var(--text);
-    margin:0 0 12px;
-  }
-  .label{
-    display:inline-block;
-    color:var(--violet);
-    font-weight:600;
-    margin-right:6px;
-  }
-  .protocol{
-    background:rgba(212,175,106,0.08);
-    border-left:3px solid var(--gold);
-    padding:14px 18px;
-    border-radius:0 10px 10px 0;
-    margin-top:45px;
-  }
-  .protocol h2{
-    font-family:'Cinzel Decorative', serif;
-    color:var(--gold);
-    font-size:1.25rem;
-    margin-top:0;
-  }
-  .protocol ol{
-    padding-left:22px;
-    line-height:1.7;
-    font-size:1.1rem;
-  }
-  .cross-links{
-    margin-top:50px;
-    padding-top:20px;
-    border-top:1px solid rgba(212,175,106,0.25);
-  }
-  .cross-links h2{
-    font-family:'Cinzel Decorative', serif;
-    color:var(--violet);
-    font-size:1.2rem;
-  }
-  .cross-links ul{
-    list-style:none;
-    padding:0;
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-    gap:10px;
-  }
-  .cross-links a{
-    color:var(--gold);
-    text-decoration:none;
-    font-size:1.05rem;
-    border-bottom:1px dotted rgba(212,175,106,0.4);
-  }
-  .cross-links a:hover{color:var(--violet);}
-  .no-results{
-    text-align:center;
-    color:var(--text-dim);
-    font-style:italic;
-    padding:30px;
-    display:none;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ataques Fractales | El Ser Uno</title>
+  <meta name="description" content="Patrones geométrico-vibracionales autorreplicantes dentro del campo áurico.">
+  <meta property="og:title" content="Ataques Fractales | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/ataques_fractales.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido a{color:var(--gold);text-decoration:none;}
+    .contenido a:hover{text-decoration:underline;}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+  </style>
 </head>
 <body>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
+  <main>
+    <h1 class="articulo-titulo">Ataques Fractales</h1>
+    <p class="articulo-subtitulo">Patrones geométrico-vibracionales autorreplicantes dentro del campo áurico</p>
+    <article class="contenido">
+      <p>Los <strong>ataques fractales</strong> son patrones geométrico-vibracionales que se autorreplican dentro del campo áurico del Ser de Luz. A diferencia de los ataques lineales, estos se reproducen a sí mismos en múltiples escalas, creando una red de interferencia que crece exponencialmente si no se disuelve a tiempo.</p>
 
-<header>
-  <h1>Ataques Fractales</h1>
-  <p class="subtitle">Patrones geométrico-vibracionales autorreplicantes dentro del campo áurico</p>
-  <a class="nav-back" href="index.html">← Volver al portal</a>
-</header>
+      <h2>Características</h2>
+      <ul>
+        <li><strong>Autorreplicación:</strong> el patrón se reproduce a sí mismo en escalas menores.</li>
+        <li><strong>Geometría sagrada invertida:</strong> utilizan formas geométricas que distorsionan el flujo natural de luz.</li>
+        <li><strong>Resonancia armónica:</strong> se alimentan de las frecuencias naturales del Ser para crecer.</li>
+      </ul>
 
-<div class="container">
+      <h2>Señales</h2>
+      <ul>
+        <li>Patrones recurrentes en sueños con geometría densa.</li>
+        <li>Sensación de "red" o "telaraña" en el campo áurico.</li>
+        <li>Interferencias que parecen "multiplicarse" al disolverse.</li>
+        <li>Visión de mandalas o formas geométricas oscuras en meditación.</li>
+      </ul>
 
-  <div class="search-wrap">
-    <input type="text" id="search" placeholder="Buscar tipo de ataque fractal...">
-  </div>
+      <h2>Protocolo de Disolución</h2>
+      <ul>
+        <li>Identificar el patrón fractal mediante la <a href="tabla_radiestesica_seres_oscuridad.html">Tabla Radiestésica</a>.</li>
+        <li>Aplicar el Rayo Crístico en el punto central del fractal.</li>
+        <li>Disolver simultáneamente todas las escalas del patrón.</li>
+        <li>Sellar el campo con geometría sagrada lumínica.</li>
+      </ul>
 
-  <div class="disclaimer">
-    <strong>Nota:</strong> Este contenido se ofrece dentro del marco simbólico y energético de El Ser Uno. La sección de fractales de enfermedad no sustituye diagnóstico, tratamiento ni seguimiento médico profesional. Ante cualquier síntoma físico persistente, se recomienda siempre consultar con un profesional de la salud.
-  </div>
-
-  <div id="cards-region">
-
-    <div class="section-title">Fractales Mentales y Emocionales</div>
-
-    <div class="card" data-name="fractal pensamiento recursivo mental bucle">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">01</span>Fractal de Pensamiento Recursivo</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Se implanta un bucle mental que se replica en escalas cada vez más pequeñas. Una preocupación genera una sub-preocupación, que genera otra, indefinidamente.</p>
-        <p><span class="label">Efecto:</span> La persona nunca llega al "fondo" del problema porque no hay fondo — es geometría infinita diseñada para agotar la capacidad de resolución.</p>
-        <p><span class="label">Síntoma clave:</span> Sensación de estar pensando "en espiral", sin poder cerrar un tema aunque se le dé vueltas constantemente.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal emocional espejo repetido relaciones herida">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">02</span>Fractal Emocional (Espejo Repetido)</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> La misma herida emocional se manifiesta en relaciones o situaciones distintas pero estructuralmente idénticas.</p>
-        <p><span class="label">Efecto:</span> Cada "capa" parece un ser humano o evento nuevo, pero es la misma matriz fractal repitiéndose con distinto disfraz.</p>
-        <p><span class="label">Síntoma clave:</span> Patrón de relaciones o conflictos que se sienten "ya vividos", con distintos actores pero el mismo guion.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal sincronicidad inducida falsa señal">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">03</span>Fractal de Sincronicidad Inducida</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Se generan coincidencias artificiales que imitan comunicación espiritual auténtica.</p>
-        <p><span class="label">Efecto:</span> Son ecos autorreplicantes diseñados para atrapar la atención del ser de luz en interpretación constante, agotando su discernimiento.</p>
-        <p><span class="label">Síntoma clave:</span> Sincronicidades que se sienten excesivas, forzadas o que generan ansiedad en vez de claridad.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal karmico falso leccion repetida sufrimiento">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">04</span>Fractal Karmático Falso</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Simula una "lección kármica" que se repite, cuando en realidad es un patrón implantado sin origen kármico real.</p>
-        <p><span class="label">Efecto:</span> Busca que la persona acepte sufrimiento repetido como "necesario para su evolución", perpetuando el bucle en vez de cerrarlo.</p>
-        <p><span class="label">Síntoma clave:</span> Resignación ante el sufrimiento repetido, justificándolo como destino o karma sin cuestionarlo.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal identidad espejo fragmentado disociacion yo">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">05</span>Fractal de Identidad (Espejo Fragmentado)</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Divide el sentido del yo en múltiples reflejos parciales.</p>
-        <p><span class="label">Efecto:</span> La persona empieza a dudar de cuál "versión" de sí misma es real, generando disociación sutil.</p>
-        <p><span class="label">Síntoma clave:</span> Sensación de no saber "quién es uno realmente" entre distintos roles o facetas, con angustia asociada.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal estelar geometrico visual mandala hipnosis">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">06</span>Fractal Estelar/Geométrico Visual</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Se percibe directamente en meditación o sueños como un patrón geométrico que se repite.</p>
-        <p><span class="label">Efecto:</span> Mandalas oscuros que "atrapan la mirada", induciendo hipnosis leve y drenaje energético mientras se observan.</p>
-        <p><span class="label">Síntoma clave:</span> Visiones geométricas recurrentes en meditación que dejan sensación de cansancio en vez de expansión.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal temporal loop repeticion eventos espiral">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">07</span>Fractal Temporal (Loop de Repetición de Eventos)</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> La persona revive literalmente la misma situación (discusión, error, pérdida) en ciclos que se acortan progresivamente.</p>
-        <p><span class="label">Efecto:</span> Como una espiral que se cierra hacia el centro, cada repetición llega más rápido y con más intensidad.</p>
-        <p><span class="label">Síntoma clave:</span> Notar que "lo mismo" vuelve a pasar cada vez en menos tiempo.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal autosabotaje replicante defensa patron">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">08</span>Fractal de Autosabotaje Replicante</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Cada intento de la persona por salir de un patrón negativo genera automáticamente una variante ligeramente distinta del mismo patrón.</p>
-        <p><span class="label">Efecto:</span> El fractal "se defiende" de los intentos de romperlo, mutando en vez de desaparecer.</p>
-        <p><span class="label">Síntoma clave:</span> Sensación de que cada solución intentada crea un problema nuevo pero parecido.</p>
-      </div>
-    </div>
-
-    <div class="section-title">Fractales de Enfermedad</div>
-
-    <div class="card" data-name="fractal somatizacion repetida organos emocion">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">09</span>Fractal de Somatización Repetida</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> El mismo conflicto emocional no resuelto se manifiesta en órganos o sistemas distintos en momentos distintos.</p>
-        <p><span class="label">Efecto:</span> Primero digestivo, luego respiratorio, luego articular — pareciendo "enfermedades nuevas" cuando es la misma matriz emocional buscando expresión.</p>
-        <p><span class="label">Síntoma clave:</span> Historial de dolencias en distintos sistemas del cuerpo sin causa médica clara que las conecte.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal recaida ciclica espiral contraccion resolucion parcial">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">10</span>Fractal de Recaída Cíclica</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Una dolencia mejora y reaparece en intervalos cada vez más cortos, como espiral que se contrae.</p>
-        <p><span class="label">Efecto:</span> El patrón fractal impide la resolución completa porque cada "curación" es parcial, tratando la rama y no la raíz.</p>
-        <p><span class="label">Síntoma clave:</span> Recaídas que llegan cada vez más seguido pese a tratamiento constante.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal multisistemico inflamacion difusion capas">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">11</span>Fractal Multisistémico</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> Sintomatología que se disemina simultáneamente en varias partes del cuerpo con un patrón estructural similar.</p>
-        <p><span class="label">Efecto:</span> Reflejo físico de una implantación energética que se replica en distintas capas del cuerpo sutil (etérica, emocional, mental) y desciende a lo físico en múltiples puntos.</p>
-        <p><span class="label">Síntoma clave:</span> Inflamación o molestia que "salta" de zona en zona sin patrón médico evidente.</p>
-      </div>
-    </div>
-
-    <div class="card" data-name="fractal hereditario ancestral generacional familia">
-      <div class="card-head" onclick="toggleCard(this)">
-        <h3><span class="num">12</span>Fractal Hereditario/Ancestral</h3>
-        <span class="arrow">▾</span>
-      </div>
-      <div class="card-body">
-        <p><span class="label">Mecanismo:</span> El mismo patrón de enfermedad se repite en distintas generaciones de una línea familiar.</p>
-        <p><span class="label">Efecto:</span> Sugiere, dentro de este marco, una matriz energética heredada más que solo transmisión genética.</p>
-        <p><span class="label">Síntoma clave:</span> Dolencia recurrente en varios miembros de la misma línea familiar en edades o circunstancias similares.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="no-results" id="no-results">No se encontraron ataques fractales con ese término.</div>
-
-  <div class="protocol">
-    <h2>Protocolo General de Colapso Fractal</h2>
-    <ol>
-      <li>Identificar la "semilla" original: el primer momento en que apareció el patrón, generalmente mucho antes de la repetición actual.</li>
-      <li>Cortar la raíz en vez de tratar cada rama o repetición individual.</li>
-      <li>Sellar la matriz con intención consciente de no-replicación.</li>
-      <li>Observar durante los siguientes ciclos si el patrón intenta mutar en vez de desaparecer (propio del fractal de autosabotaje), y repetir el sellado si es necesario.</li>
-    </ol>
-  </div>
-
-  <div class="cross-links">
-    <h2>Ver también</h2>
-    <ul>
-      <li><a href="catalogo_completo_ataques_energeticos.html">Catálogo completo de ataques energéticos</a></li>
-      <li><a href="tipos_ataques_energeticos.html">15 tipos de ataques por nivel de cuerpo sutil</a></li>
-      <li><a href="ataques_energeticos_estelares.html">Ataques energéticos estelares</a></li>
-      <li><a href="ataques_energeticos_suenos.html">Ataques energéticos en sueños</a></li>
-      <li><a href="implantes_por_capa_aurica.html">Implantes por capa áurica</a></li>
-      <li><a href="estancamiento_infantil.html">Estancamiento infantil</a></li>
-    </ul>
-  </div>
-
-</div>
-
-<script>
-  function toggleCard(head){
-    const card = head.parentElement;
-    card.classList.toggle('open');
-  }
-
-  const searchInput = document.getElementById('search');
-  const cards = Array.from(document.querySelectorAll('.card'));
-  const sectionTitles = Array.from(document.querySelectorAll('.section-title'));
-  const noResults = document.getElementById('no-results');
-
-  searchInput.addEventListener('input', () => {
-    const q = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const name = card.getAttribute('data-name') + ' ' + card.querySelector('h3').textContent.toLowerCase();
-      const match = name.toLowerCase().includes(q);
-      card.style.display = match ? '' : 'none';
-      if(match) visibleCount++;
-    });
-
-    sectionTitles.forEach(title => {
-      let el = title.nextElementSibling;
-      let hasVisible = false;
-      while(el && !el.classList.contains('section-title')){
-        if(el.classList.contains('card') && el.style.display !== 'none'){
-          hasVisible = true;
-        }
-        el = el.nextElementSibling;
-      }
-      title.style.display = (q === '' || hasVisible) ? '' : 'none';
-    });
-
-    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-  });
-</script>
-
+      <h2>Relación con otros ataques</h2>
+      <p>Los ataques fractales suelen acompañar a los <a href="ataques_dimensionales.html">ataques dimensionales</a> y a los <a href="constructo_eterico_interdimensional.html">constructos etéricos interdimensionales</a>, formando redes complejas de interferencia que requieren protocolos integrados de disolución.</p>
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
