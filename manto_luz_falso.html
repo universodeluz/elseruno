@@ -1,111 +1,85 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manto de Luz Falso — El Ser Uno</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#05070f;--panel:rgba(255,255,255,.05);--line:rgba(212,175,55,.28);--gold:#d4af37;--blue:#6db3ff;--text:#e8e6f0;--mute:#a9a6bd}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;font-size:19px;line-height:1.65;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-#stars{position:fixed;inset:0;z-index:0}
-main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:24px 18px 80px}
-.back{font-family:'Space Mono',monospace;font-size:13px;color:var(--blue);text-decoration:none}
-header{text-align:center;padding:48px 0 28px}
-.orb{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 40%,#3b4f8f 85%);box-shadow:0 0 50px rgba(212,175,55,.45);animation:spin 18s linear infinite}
-@keyframes spin{to{filter:hue-rotate(360deg)}}
-h1{font-family:'Cinzel Decorative',serif;font-size:clamp(28px,6vw,44px);color:var(--gold);margin:0 0 10px;line-height:1.2}
-header p{color:var(--mute);max-width:580px;margin:0 auto;font-style:italic}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-h2{font-family:'Cinzel',serif;color:var(--gold);font-size:22px;margin:0 0 8px}
-h3{font-family:'Cinzel',serif;color:var(--blue);font-size:16px;margin:0 0 6px}
-.nota{border-left:3px solid var(--gold)}
-.nota strong{color:var(--gold)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.duo>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.duo .v{border-color:rgba(109,179,255,.45)}
-.duo .f{border-color:rgba(190,90,90,.5)}
-@media (max-width:640px){.duo{grid-template-columns:1fr}}
-ul{padding-left:20px;margin:6px 0}
-a.l{color:var(--blue)}
-footer{text-align:center;color:var(--mute);font-family:'Space Mono',monospace;font-size:12px;padding-top:30px}
-@media (prefers-reduced-motion:reduce){.orb{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manto de Luz Falso | El Ser Uno</title>
+  <meta name="description" content="Cobertura que disfraza la oscuridad de luz para acompañar a otros ataques.">
+  <meta property="og:title" content="Manto de Luz Falso | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/manto_luz_falso.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido a{color:var(--gold);text-decoration:none;}
+    .contenido a:hover{text-decoration:underline;}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+  </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<main>
-<a class="back" href="index.html">← Volver a la biblioteca</a>
-<header>
-  <div class="orb"></div>
-  <h1>Manto de Luz Falso</h1>
-  <p>La cobertura con la que la oscuridad se hace pasar por luz para acompañar a otros ataques sin ser cuestionada.</p>
-</header>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
+  <main>
+    <h1 class="articulo-titulo">Manto de Luz Falso</h1>
+    <p class="articulo-subtitulo">Cobertura que disfraza la oscuridad de luz para acompañar a otros ataques</p>
+    <article class="contenido">
+      <p>El <strong>Manto de Luz Falso</strong> es una cobertura utilizada por las Razas de Oscuridad y el Comando Estelar de Oscuridad para <strong>disfrazar la oscuridad de luz</strong>. Permite que los ataques operen sin ser cuestionados por el discernimiento del Ser de Luz.</p>
 
-<section class="card">
-  <h2>Definición</h2>
-  <p>El Manto de Luz Falso es una cobertura energética que adopta la apariencia de la luz para cubrir la oscuridad que hay debajo. No es un ataque por sí mismo: acompaña a otros ataques y hace que se los acepte, se los pase por alto o no se los identifique como lo que son.</p>
-</section>
+      <h2>Mecanismo</h2>
+      <p>El Manto de Luz Falso opera mediante:</p>
+      <ul>
+        <li><strong>Simulación de frecuencias lumínicas:</strong> la entidad oscura emite una frecuencia similar a la de la luz, pero sin la coherencia del Rayo Crístico.</li>
+        <li><strong>Acompañamiento de ataques:</strong> se instala junto a otros ataques para "protegerlos" del discernimiento.</li>
+        <li><strong>Confusión del Ser:</strong> el Ser de Luz percibe "luz" donde hay oscuridad, bajando sus defensas.</li>
+      </ul>
 
-<section class="card">
-  <h2>Origen</h2>
-  <p>Lo emplean las <a class="l" href="razas_oscuridad_ascension_gaia.html">Razas de Oscuridad</a> y el <a class="l" href="ataque_comando_estelar_oscuridad.html">Comando Estelar de Oscuridad</a> como complemento de sus ataques.</p>
-</section>
+      <h2>Señales de Discernimiento</h2>
+      <ul>
+        <li>La "luz" percibida no genera expansión real en el campo cardíaco.</li>
+        <li>No hay coherencia con los decretos del Procedimiento del Ser Uno.</li>
+        <li>La medición radiestésica revela niveles Bovis bajos a pesar de la apariencia lumínica.</li>
+        <li>Sensación de "algo no encaja" a pesar de la apariencia positiva.</li>
+      </ul>
 
-<section class="card">
-  <h2>Mecanismo y propósito</h2>
-  <ul>
-    <li>La oscuridad adopta una apariencia luminosa: sensación de paz, mensajes que parecen elevados, presencias que se presentan como guías o protectoras.</li>
-    <li>Su propósito es que el ataque que acompaña no sea cuestionado ni detectado, y que el Ser de Luz baje la guardia o permita el acceso.</li>
-    <li><strong>Diferencia con el <a class="l" href="triple_manto_invisibilidad.html">Triple Manto de Invisibilidad</a>:</strong> el Triple Manto oculta que existe un ataque; el Manto de Luz Falso lo disfraza de luz para que sea bienvenido.</li>
-  </ul>
-</section>
+      <h2>Protocolo de Disolución</h2>
+      <ul>
+        <li>Invocar el <a href="rayo_cristico.html">Rayo Crístico</a> como frecuencia madre de discernimiento.</li>
+        <li>Medir con péndulo el nivel Bovis real de la presencia.</li>
+        <li>Decretar la disolución del Manto de Luz Falso.</li>
+        <li>Identificar y disolver el ataque real que el Manto protegía.</li>
+      </ul>
 
-<section class="card">
-  <h2>Luz verdadera frente a manto falso</h2>
-  <div class="duo">
-    <div class="v"><h3>Luz verdadera</h3><ul><li>Deja claridad y calma sostenidas.</li><li>No presiona ni apura decisiones.</li><li>Acepta ser verificada.</li><li>Fortalece el discernimiento.</li></ul></div>
-    <div class="f"><h3>Manto falso</h3><ul><li>Seduce o halaga más de lo que aclara.</li><li>Empuja a actuar rápido o a no verificar.</li><li>Se resiste a la verificación o la esquiva.</li><li>Deja cansancio, confusión o dependencia después.</li></ul></div>
-  </div>
-</section>
-
-<section class="card">
-  <h2>Señales de reconocimiento</h2>
-  <ul>
-    <li>Una presencia o mensaje "luminoso" que coincide con la aparición de otros síntomas de ataque.</li>
-    <li>Calma o bienestar que no se sostiene y se apaga al contrastarlo.</li>
-    <li>Desánimo, vacío o agotamiento tras el contacto con esa supuesta luz.</li>
-    <li>Pérdida gradual de criterio propio frente a lo que la presencia indica.</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h2>Verificación por radiestesia y escala Bovis</h2>
-  <p>No basta con la sensación. Se contrasta la apariencia con la medición: la luz verdadera y su apariencia coinciden; si lo que parece luz no coincide con lo que mide la radiestesia, se trata como sospechoso. Esta verificación se repite antes de aceptar cualquier presencia o mensaje durante un ataque.</p>
-</section>
-
-<section class="card">
-  <h2>Protección y limpieza</h2>
-  <ul>
-    <li>Sellado áurico y descenso del Rayo Crístico para que solo permanezca lo que mide como luz verdadera.</li>
-    <li>Identificar y tratar el ataque que el manto acompaña, usando el protocolo propio de cada uno.</li>
-    <li>Verificación por radiestesia antes y después de cada limpieza.</li>
-  </ul>
-</section>
-
-<section class="card nota">
-  <strong>Nota de canon.</strong> Los términos de esta página pertenecen al canon de la biblioteca. Las listas de diferenciación y de señales, y la forma de la verificación, son una propuesta pendiente de validación; los pasos específicos del protocolo se completarán con los que Gustavo ya utiliza.
-</section>
-
-<footer>El Ser Uno · Canon estricto</footer>
-</main>
-<script>
-const cv=document.getElementById('stars'),g=cv.getContext('2d');let S=[];
-function rs_(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,v:Math.random()*.25+.05}))}
-function dr(){g.clearRect(0,0,cv.width,cv.height);g.fillStyle='#fff';S.forEach(s=>{g.globalAlpha=.4+Math.sin(Date.now()/900*s.v*4+s.x)*.4;g.beginPath();g.arc(s.x,s.y,s.r,0,6.3);g.fill();});requestAnimationFrame(dr)}
-addEventListener('resize',rs_);rs_();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)dr();
-</script>
+      <h2>Relación con la Suplantación</h2>
+      <p>El Manto de Luz Falso es el paso previo a la <a href="suplantacion_esencia_trono_dios.html">Suplantación de Esencia</a>. Primero se instala el Manto para bajar las defensas, luego se procede a la extracción y sustitución del Ser de Luz.</p>
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
