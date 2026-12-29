@@ -1,107 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Los Siete Centros Energéticos — El Ser Uno</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#05070f;--panel:rgba(255,255,255,.05);--line:rgba(212,175,55,.28);--gold:#d4af37;--blue:#6db3ff;--text:#e8e6f0;--mute:#a9a6bd}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;font-size:19px;line-height:1.65;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-#stars{position:fixed;inset:0;z-index:0}
-main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:24px 18px 80px}
-.back{font-family:'Space Mono',monospace;font-size:13px;color:var(--blue);text-decoration:none}
-header{text-align:center;padding:48px 0 32px}
-.orb{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 40%,#3b4f8f 85%);box-shadow:0 0 50px rgba(212,175,55,.45);animation:spin 18s linear infinite}
-@keyframes spin{to{filter:hue-rotate(360deg)}}
-h1{font-family:'Cinzel Decorative',serif;font-size:clamp(28px,6vw,44px);color:var(--gold);margin:0 0 10px;line-height:1.2}
-header p{color:var(--mute);max-width:560px;margin:0 auto;font-style:italic}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-h2{font-family:'Cinzel',serif;color:var(--gold);font-size:24px;margin:0 0 6px}
-h3{font-family:'Cinzel',serif;font-size:16px;color:var(--blue);margin:16px 0 4px}
-.nota{border-left:3px solid var(--gold)}
-.nota strong{color:var(--gold)}
-.sub{color:var(--mute);margin:0 0 4px;font-style:italic}
-nav.ind{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-nav.ind a{font-family:'Space Mono',monospace;font-size:13px;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-nav.ind a:hover,nav.ind a:focus-visible{background:rgba(212,175,55,.15);outline:none}
-details{border-top:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-family:'Cinzel',serif;font-size:15px;color:var(--text);padding:4px 0}
-summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-details p,details ul{margin:8px 0 4px}
-ul{padding-left:20px}
-.bovis{height:8px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:8px}
-.bovis span{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--gold))}
-.ficha{scroll-margin-top:16px}
-footer{text-align:center;color:var(--mute);font-family:'Space Mono',monospace;font-size:12px;padding-top:30px}
-@media (prefers-reduced-motion:reduce){.orb{animation:none}html{scroll-behavior:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los Siete Centros Energéticos | El Ser Uno</title>
+  <meta name="description" content="Ubicación, órganos que rigen, ataque más común y protección de cada chakra.">
+  <meta property="og:title" content="Los Siete Centros Energéticos | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/centros_energeticos.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .chakra{background:rgba(10,14,39,0.5);border-radius:8px;padding:1.5rem;margin:1.5rem 0;border-top:3px solid var(--gold);}
+    .chakra h3{color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:1.4rem;margin-bottom:1rem;}
+    .chakra-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+    .chakra-item{background:rgba(212,175,55,0.05);padding:1rem;border-radius:6px;border-left:2px solid var(--gold-soft);}
+    .chakra-item h4{color:var(--gold-soft);font-size:1rem;margin-bottom:0.5rem;font-family:'Cinzel Decorative',serif;}
+    .chakra-item p{font-size:0.95rem;margin:0;color:var(--texto);}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}.chakra-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<main>
-<a class="back" href="index.html">← Volver a la biblioteca</a>
-<header>
-  <div class="orb"></div>
-  <h1>Los Siete Centros Energéticos</h1>
-  <p>Ubicación, órganos que rigen, tipos de centros y los ataques que los afectan.</p>
-</header>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
+  <main>
+    <h1 class="articulo-titulo">Los Siete Centros Energéticos</h1>
+    <p class="articulo-subtitulo">Ubicación, órganos que rigen, ataque más común y protección de cada chakra</p>
+    <article class="contenido">
+      <p>Los <strong>siete chakras principales</strong> son los centros energéticos que regulan el flujo de luz en los cuerpos sutiles. Cada uno rige órganos específicos, aspectos emocionales y funciones espirituales.</p>
 
-<section class="card nota">
-  <strong>Nota de canon.</strong> Esta página usa nombres en español y no emplea nomenclatura sánscrita. Las correspondencias con órganos son descriptivas del marco esotérico; no constituyen diagnóstico médico. Ante síntomas físicos o emocionales persistentes, consultar también a un profesional de salud.
-</section>
+      <div class="chakra"><h3>1. Chakra Raíz (Muladhara)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Base de la columna vertebral, coxis.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Columna, riñones, glándulas suprarrenales.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Desanclaje telúrico, miedo profundo.</p></div><div class="chakra-item"><h4>Protección</h4><p>Conexión consciente con Gaia.</p></div></div></div>
 
-<section class="card">
-  <h2>Tipos de centros</h2>
-  <ul>
-    <li><strong>Mayores:</strong> los siete centros sobre el eje de la columna, descritos abajo.</li>
-    <li><strong>Menores:</strong> centros secundarios distribuidos en el cuerpo, como palmas de las manos, plantas de los pies, rodillas y hombros.</li>
-    <li><strong>Transpersonales:</strong> centros situados fuera del cuerpo físico, por encima de la cabeza y por debajo de los pies, que enlazan con planos superiores y con la Tierra.</li>
-    <li><a href="centros_menores_transpersonales.html" style="color:var(--blue)">Ver centros menores y transpersonales →</a></li>
-  </ul>
-</section>
+      <div class="chakra"><h3>2. Chakra Sacro (Svadhisthana)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Zona pélvica, bajo el ombligo.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Órganos reproductores, vejiga.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Bloqueo creativo, culpa sexual.</p></div><div class="chakra-item"><h4>Protección</h4><p>Limpieza emocional, agua consciente.</p></div></div></div>
 
-<nav class="ind" id="indice" aria-label="Índice de centros"></nav>
-<div id="fichas"></div>
+      <div class="chakra"><h3>3. Chakra Plexo Solar (Manipura)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Estómago, zona diafragmática.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Estómago, hígado, páncreas.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Robo de poder personal, manipulación.</p></div><div class="chakra-item"><h4>Protección</h4><p>Decretos de soberanía, fuego interno.</p></div></div></div>
 
-<section class="card">
-  <h2>Ataques por centro: resumen</h2>
-  <ul id="resumen"></ul>
-</section>
+      <div class="chakra"><h3>4. Chakra Corazón (Anahata)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Centro del pecho.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Corazón, pulmones.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Punzadas esporádicas, cierre emocional.</p></div><div class="chakra-item"><h4>Protección</h4><p>Invocación del Rayo Crístico.</p></div></div></div>
 
-<footer>El Ser Uno · Canon estricto</footer>
-</main>
+      <div class="chakra"><h3>5. Chakra Garganta (Vishuddha)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Garganta, cuello.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Tiroides, laringe, cuerdas vocales.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Bloqueo de la voz, censura interna.</p></div><div class="chakra-item"><h4>Protección</h4><p>Sanación del esófago energético.</p></div></div></div>
 
-<script>
-const C=[
-{n:"Raíz",u:"Base de la columna, zona del periné.",f:"Supervivencia y arraigo a la Tierra.",o:"Intestino grueso, recto, piernas, pies, huesos y glándulas suprarrenales.",eq:"Estabilidad, presencia, sensación de seguridad.",des:"Miedo, inseguridad, apego material, cansancio de fondo.",at:"Ataque de Fractura de Columna Energética",pr:"Sellado áurico de la base, anclaje consciente a la Tierra con el Rayo Crístico descendiendo por la columna, y verificación por radiestesia.",c:"#c0392b"},
-{n:"Sacro",u:"Bajo vientre, unos 5 cm bajo el ombligo.",f:"Creatividad, emociones y vitalidad.",o:"Órganos reproductores, riñones, vejiga y sistema linfático.",eq:"Fluidez emocional, creatividad, disfrute.",des:"Culpa, bloqueo creativo, dependencias, drenaje de vitalidad.",at:"Dispensador y Amplificador de Dolencias",pr:"Sellado áurico del centro, corte consciente de vínculos que drenan, y revisión por radiestesia de la zona baja del campo.",c:"#e67e22"},
-{n:"Plexo Solar",u:"Entre el ombligo y el esternón.",f:"Voluntad y poder personal.",o:"Estómago, hígado, vesícula, páncreas, bazo e intestino delgado.",eq:"Determinación serena, claridad para decidir.",des:"Control, baja autoestima, ira, malestar digestivo recurrente.",at:"Envenenamiento Psíquico",pr:"Sellado áurico del plexo, limpieza con el Rayo Crístico dirigida al centro y control periódico por radiestesia.",c:"#f1c40f"},
-{n:"Corazón",u:"Centro del pecho.",f:"Amor y compasión.",o:"Corazón, pulmones, timo, circulación y brazos.",eq:"Apertura, empatía, vínculos sanos.",des:"Rencor, celos, aislamiento, opresión en el pecho.",at:"Suplantación de Esencia",pr:"Sellado áurico del corazón, afirmación de la propia esencia con el Rayo Crístico y confirmación por radiestesia.",c:"#27ae60"},
-{n:"Garganta",u:"Base del cuello.",f:"Comunicación y expresión de la verdad.",o:"Tiroides, paratiroides, laringe, cuerdas vocales, boca y oído.",eq:"Expresión clara y honesta.",des:"Dificultad para expresarse, mentira, voz tensa.",at:"Constructo Etérico Interdimensional",pr:"Sellado áurico de la garganta, disolución del constructo con el Rayo Crístico y medición por radiestesia.",c:"#2e86de"},
-{n:"Tercer Ojo",u:"Entre las cejas.",f:"Intuición y visión interior.",o:"Hipófisis, ojos, cerebro, sistema nervioso y senos paranasales.",eq:"Discernimiento, percepción interior nítida.",des:"Confusión, rigidez mental, dolor de cabeza intenso.",at:"Ataque de Nublamiento Vibracional al Tercer Ojo Espiritual",pr:"Protocolo propio de ese ataque (haz de naves anunnaki, D-9), junto con sellado áurico del centro y control por radiestesia.",c:"#4b3fb5"},
-{n:"Corona",u:"Parte superior de la cabeza.",f:"Conexión espiritual y unidad.",o:"Glándula pineal, cerebro superior y sistema nervioso central.",eq:"Conexión continua, paz, sentido de unidad.",des:"Desconexión, dogmatismo, sensación de vacío.",at:"Secuestro de Anclaje Crístico",pr:"Sellado áurico de la corona, restablecimiento del anclaje con el Rayo Crístico y verificación por radiestesia.",c:"#9b59b6"}
-];
-const ind=document.getElementById('indice'),fi=document.getElementById('fichas'),rs=document.getElementById('resumen');
-C.forEach((x,i)=>{
- ind.insertAdjacentHTML('beforeend',`<a href="#c${i}">${x.n}</a>`);
- fi.insertAdjacentHTML('beforeend',`<section class="card ficha" id="c${i}" style="border-left:4px solid ${x.c}">
- <h2>${x.n}</h2><p class="sub">${x.u}</p><p>${x.f}</p>
- <details><summary>Órganos y sistemas que rige</summary><p>${x.o}</p></details>
- <details><summary>Equilibrio y desequilibrio</summary><p><strong>Equilibrado:</strong> ${x.eq}</p><p><strong>Desequilibrado:</strong> ${x.des}</p></details>
- <details><summary>Ataque más común</summary><p>${x.at}</p></details>
- <details><summary>Protocolo de protección</summary><p>${x.pr}</p></details>
- <details><summary>Medición Bovis</summary><p>Valor por registrar mediante radiestesia.</p><div class="bovis"><span></span></div></details>
- </section>`);
- rs.insertAdjacentHTML('beforeend',`<li><strong>${x.n}:</strong> ${x.at}</li>`);
-});
-const cv=document.getElementById('stars'),g=cv.getContext('2d');let S=[];
-function rs_(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,v:Math.random()*.25+.05}))}
-function dr(){g.clearRect(0,0,cv.width,cv.height);g.fillStyle='#fff';S.forEach(s=>{g.globalAlpha=.4+Math.sin(Date.now()/900*s.v*4+s.x)*.4;g.beginPath();g.arc(s.x,s.y,s.r,0,6.3);g.fill();});requestAnimationFrame(dr)}
-addEventListener('resize',rs_);rs_();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)dr();
-</script>
+      <div class="chakra"><h3>6. Chakra Tercer Ojo (Ajna)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Entrecejo, frente.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Ojos, pituitaria, sistema nervioso.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Nublamiento vibracional, confusión.</p></div><div class="chakra-item"><h4>Protección</h4><p>Decretos de claridad, luz violeta.</p></div></div></div>
+
+      <div class="chakra"><h3>7. Chakra Corona (Sahasrara)</h3><div class="chakra-grid"><div class="chakra-item"><h4>Ubicación</h4><p>Coronilla, parte superior de la cabeza.</p></div><div class="chakra-item"><h4>Órganos</h4><p>Cerebro, glándula pineal.</p></div><div class="chakra-item"><h4>Ataque común</h4><p>Desanclaje álmico, Velo de la Bestia.</p></div><div class="chakra-item"><h4>Protección</h4><p>Rayo Crístico, conexión con la Fuente.</p></div></div></div>
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
