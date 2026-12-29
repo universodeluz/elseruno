@@ -28,13 +28,20 @@
     .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
     .contenido li{margin-bottom:0.5rem;}
     .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido a{color:var(--gold);text-decoration:none;}
+    .contenido a:hover{text-decoration:underline;}
     .nivel{background:rgba(10,14,39,0.5);border:1px solid var(--nebula-violet);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:1.5rem;margin:1.5rem 0;}
     .nivel h3{color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:1.3rem;margin-bottom:0.8rem;}
+    .tabla{width:100%;border-collapse:collapse;margin:2rem 0;background:rgba(10,14,39,0.5);border-radius:8px;overflow:hidden;}
+    .tabla th{background:var(--nebula-violet);color:var(--gold-soft);padding:1rem;text-align:left;font-family:'Cinzel Decorative',serif;font-size:0.95rem;}
+    .tabla td{padding:1rem;border-bottom:1px solid rgba(138,149,189,0.15);font-size:0.95rem;}
+    .tabla tr:last-child td{border-bottom:none;}
+    .tabla tr:hover td{background:rgba(212,175,55,0.05);}
     #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
     #back-to-top.visible{opacity:1;pointer-events:all;}
     footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
     @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
-    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}.tabla{font-size:0.85rem;}.tabla th,.tabla td{padding:0.6rem;}}
   </style>
 </head>
 <body>
@@ -53,8 +60,19 @@
       <div class="nivel"><h3>D-6 a D-7: Comandos Estelares</h3><p>Comandos estelares de oscuridad, razas involutivas con tecnología de intervención dimensional. Operan ataques coordinados contra Seres de Luz en misión. Su acción es sostenida y estratégica.</p></div>
       <div class="nivel"><h3>D-8 a D-9: Jerarquía Avanzada</h3><p>Antarianos y Anunnaki. La cúspide de la jerarquía oscura. Operan ataques atemporales, suplantación de esencia y ataques contra el Trono de Dios. Su poder de interferencia es crítico.</p></div>
 
+      <h2>Tabla de Diagnóstico</h2>
+      <table class="tabla">
+        <thead><tr><th>Nivel</th><th>Tipo de ejecutor</th><th>Intensidad</th></tr></thead>
+        <tbody>
+          <tr><td><strong>D-1 a D-3</strong></td><td>Entidades densas, larvas astrales</td><td>Baja-Media</td></tr>
+          <tr><td><strong>D-4 a D-5</strong></td><td>Parásitos emocionales, manipuladores</td><td>Media</td></tr>
+          <tr><td><strong>D-6 a D-7</strong></td><td>Comandos estelares, razas involutivas</td><td>Alta</td></tr>
+          <tr><td><strong>D-8 a D-9</strong></td><td>Antarianos, Anunnaki</td><td>Crítica</td></tr>
+        </tbody>
+      </table>
+
       <h2>Diagnóstico Radiestésico</h2>
-      <p>Para identificar el nivel de oscuridad que opera se utiliza la <a href="tabla_radiestesica.html" style="color:var(--gold);">Tabla Radiestésica</a> con el péndulo. Se mide el nivel Bovis en cada cuerpo sutil:</p>
+      <p>Para identificar el nivel de oscuridad que opera se utiliza la <a href="tabla_radiestesica_seres_oscuridad.html">Tabla Radiestésica</a> con el péndulo. Se mide el nivel Bovis en cada cuerpo sutil:</p>
       <ul>
         <li><strong>Por debajo de 4.000 Bovis:</strong> interferencia activa.</li>
         <li><strong>Por debajo de 2.000 Bovis:</strong> ataque crítico, requiere protocolo inmediato.</li>
@@ -62,7 +80,7 @@
       </ul>
 
       <h2>Relación con la Jerarquía de Luz</h2>
-      <p>Cada nivel de la jerarquía de oscuridad tiene su contraparte en la <a href="jerarquia_seres_luz.html" style="color:var(--gold);">Jerarquía de Seres de Luz</a>. El discernimiento permite identificar cuál está operando y activar el protocolo defensivo correspondiente.</p>
+      <p>Cada nivel de la jerarquía de oscuridad tiene su contraparte en la <a href="jerarquia_seres_luz.html">Jerarquía de Seres de Luz</a>. El discernimiento permite identificar cuál está operando y activar el protocolo defensivo correspondiente.</p>
     </article>
   </main>
   <button id="back-to-top" title="Volver arriba">↑</button>
