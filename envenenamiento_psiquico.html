@@ -1,203 +1,97 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Envenenamiento Psíquico · Diferenciación y Protocolo de Corte · El Ser Uno</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400&display=swap');
-
-:root {
-  --bg: #07070e;
-  --surface: #0e0e1c;
-  --panel: #12121f;
-  --border: #1e1e35;
-  --border-h: #2e2e55;
-  --oro: #9fc9ff;
-  --oro-dim: #294a72;
-  --violeta: #1e3a68;
-  --violeta-c: #6fa3e0;
-  --blanco: #ddd8cc;
-  --gris: #7878a0;
-  --gris-c: #a0a0c0;
-  --teal: #3a8070;
-  --teal-pale: #8ad0bc;
-  --crimson: #b04040;
-  --crimson-pale: #e08080;
-  --ambar: #c09040;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--blanco);
-  font-family: 'Crimson Pro', Georgia, serif;
-  font-size: 17px;
-  line-height: 1.65;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-#starfield { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.star { position: absolute; background: var(--violeta-c); border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite; }
-@keyframes twinkle { 0%,100% { opacity:.08; transform:scale(1); } 50% { opacity:.85; transform:scale(1.4); } }
-
-.app { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 1.4rem 5rem; }
-
-.hero { min-height: 50vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:3rem 1rem 2rem; }
-.orb { position:relative; width:140px; height:140px; margin:0 auto 2rem; }
-.orb-ring { position:absolute; inset:0; border-radius:50%; border:1px solid rgba(192,144,64,.25); animation:giro 26s linear infinite; }
-.orb-ring::before { content:''; position:absolute; top:-3px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:var(--ambar); box-shadow:0 0 10px var(--ambar); }
-.orb-ring-2 { inset:16px; border-color:rgba(157,127,212,.3); animation:giro 18s linear infinite reverse; }
-.orb-ring-2::before { background:var(--violeta-c); box-shadow:0 0 10px var(--violeta-c); }
-.orb-core { position:absolute; inset:32px; border-radius:50%; background:radial-gradient(circle, rgba(58,40,10,.85) 0%, rgba(7,7,14,.95) 70%); border:1px solid rgba(192,144,64,.4); display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
-@keyframes giro { to { transform:rotate(360deg); } }
-
-h1 { font-family:'Cinzel Decorative', serif; font-size:clamp(1.1rem,3vw,1.6rem); font-weight:400; letter-spacing:.1em; color:var(--oro); text-shadow:0 0 40px rgba(200,168,75,.3); }
-.hero-sub { font-family:'Cinzel', serif; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); margin-top:.6rem; }
-.hero-intro { max-width:640px; font-style:italic; color:var(--gris-c); font-size:.98rem; margin-top:1.4rem; }
-.hero-links { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:1.8rem; }
-.hero-cta { font-family:'Cinzel', serif; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--oro); border:1px solid var(--oro-dim); padding:.7rem 1.6rem; text-decoration:none; cursor:pointer; background:none; transition:all .2s; }
-.hero-cta:hover { background:rgba(200,168,75,.08); border-color:var(--oro); }
-
-.card { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1.6rem; margin-bottom:1.2rem; }
-.card-title { font-family:'Cinzel', serif; font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--oro); margin-bottom:1.1rem; display:flex; align-items:center; gap:.7rem; }
-.card-title .num { background:var(--surface); border:1px solid var(--oro-dim); border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:.7rem; color:var(--oro); flex-shrink:0; }
-.card p.card-body { font-size:.85rem; color:var(--gris-c); line-height:1.75; }
-.card p.card-body strong { color:var(--blanco); }
-.card a { color:var(--violeta-c); text-decoration:none; border-bottom:1px dotted var(--violeta-c); }
-.card a:hover { color:var(--oro); }
-
-.protocol-phase { border-left:2px solid var(--violeta); padding-left:1.1rem; margin-bottom:1.3rem; position:relative; }
-.protocol-phase::before { content:''; position:absolute; left:-5px; top:4px; width:8px; height:8px; background:var(--oro); border-radius:50%; box-shadow:0 0 6px var(--oro); }
-.phase-title { font-family:'Cinzel', serif; font-size:.78rem; color:var(--oro); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.5rem; }
-.phase-content { font-size:.85rem; line-height:1.7; color:var(--gris-c); }
-.phase-content ul { list-style:none; padding:0; }
-.phase-content ul li { padding:.2rem 0 .2rem 1.1em; position:relative; }
-.phase-content ul li::before { content:'◆'; position:absolute; left:0; color:var(--violeta-c); font-size:.5rem; top:.5em; }
-
-.mantra-box { background:rgba(157,127,212,.08); border:1px solid var(--border-h); border-radius:4px; padding:.9rem 1.1rem; margin:.7rem 0; font-size:.85rem; font-style:italic; color:var(--violeta-c); line-height:1.7; text-align:center; }
-
-.nivel-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem 1rem; border-radius:16px; font-size:.78rem; font-weight:600; margin-bottom:1rem; font-family:'Space Mono', monospace; }
-.nivel-limpia { background:rgba(58,128,112,.15); border:1px solid var(--teal); color:var(--teal-pale); }
-.nivel-leve { background:rgba(200,168,75,.12); border:1px solid var(--oro); color:var(--oro); }
-.nivel-sucia { background:rgba(192,144,64,.18); border:1px solid var(--ambar); color:#e0b070; }
-.nivel-saturada { background:rgba(176,64,64,.25); border:1px solid var(--crimson); color:var(--crimson-pale); }
-
-table.tabla-ser-uno { width:100%; border-collapse:collapse; font-size:.82rem; }
-table.tabla-ser-uno th, table.tabla-ser-uno td { padding:.7rem .8rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
-table.tabla-ser-uno th { font-family:'Cinzel', serif; font-weight:600; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--oro); background:rgba(255,255,255,.02); }
-table.tabla-ser-uno tr:last-child td { border-bottom:none; }
-table.tabla-ser-uno td.criterio { color:var(--violeta-c); font-weight:600; white-space:nowrap; }
-table.tabla-ser-uno tr.critica td { background:rgba(176,64,64,.06); }
-table.tabla-ser-uno tr.critica td.criterio { color:var(--crimson-pale); }
-
-.subcapa { background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:3px; padding:.85rem 1rem; margin-bottom:.7rem; }
-.subcapa:last-child { margin-bottom:0; }
-.subcapa .subcapa-titulo { font-family:'Cinzel', serif; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--violeta-c); margin-bottom:.35rem; }
-.subcapa p { font-size:.82rem; color:var(--gris-c); line-height:1.6; }
-
-.nota-origen { background:rgba(176,64,64,.06); border:1px solid var(--crimson); border-radius:4px; padding:.9rem 1.2rem; margin-bottom:1.4rem; font-size:.78rem; color:var(--gris-c); font-style:italic; }
-.nota-origen strong { color:var(--crimson-pale); font-style:normal; }
-
-.frase-clave { text-align:center; font-style:italic; font-size:1.15rem; color:var(--oro); padding:1.4rem 1rem; margin:0 0 1.6rem; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-
-footer { text-align:center; padding-top:2rem; color:var(--gris); font-size:.7rem; letter-spacing:.05em; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envenenamiento Psíquico | El Ser Uno</title>
+  <meta name="description" content="Saturación del nimeo por patrones densos: diferenciación, diagnóstico y protocolo de corte.">
+  <meta property="og:title" content="Envenenamiento Psíquico | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/envenenamiento_psiquico.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido h3{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.3rem;margin-top:2rem;margin-bottom:0.8rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido a{color:var(--gold);text-decoration:none;}
+    .contenido a:hover{text-decoration:underline;}
+    .contenido blockquote{border-left:3px solid var(--gold);background:rgba(10,14,39,0.6);padding:1.5rem;margin:2rem 0;border-radius:0 8px 8px 0;font-style:italic;color:var(--star-white);}
+    .paso{background:rgba(10,14,39,0.5);border-left:3px solid var(--gold);padding:1.2rem 1.5rem;margin:1rem 0;border-radius:0 8px 8px 0;}
+    .paso h4{color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:1.1rem;margin-bottom:0.5rem;}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+  </style>
 </head>
 <body>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
+  <main>
+    <h1 class="articulo-titulo">Envenenamiento Psíquico</h1>
+    <p class="articulo-subtitulo">Saturación del nimeo por patrones densos: diferenciación, diagnóstico y protocolo de corte</p>
+    <article class="contenido">
+      <p>El <strong>envenenamiento psíquico</strong> es la saturación progresiva del nimeo —la unidad de información energética del Ser— por patrones densos, ya sean propios (emociones no procesadas) o proyectados por terceros. A diferencia de un ataque puntual, es un proceso de <strong>acumulación silenciosa</strong>.</p>
 
-<div id="starfield"></div>
-<div class="app">
+      <h2>Diferenciación: ¿Propio o Proyectado?</h2>
+      <h3>Origen propio</h3>
+      <ul>
+        <li>Emociones reprimidas que se solidifican como nimeos densos.</li>
+        <li>Creencias limitantes heredadas del linaje.</li>
+        <li>Culpa, vergüenza, miedo no transmutados.</li>
+      </ul>
+      <h3>Origen proyectado</h3>
+      <ul>
+        <li>Envidias sostenidas de personas cercanas.</li>
+        <li>Programaciones de la jerarquía de oscuridad.</li>
+        <li>Implantes mentales instalados por entidades D-4 a D-6.</li>
+      </ul>
 
-<section class="hero">
-  <div class="orb"><div class="orb-ring"></div><div class="orb-ring orb-ring-2"></div><div class="orb-core">☍</div></div>
-  <h1>Envenenamiento Psíquico</h1>
-  <p class="hero-sub">El Ser Uno · Diferenciación y Protocolo de Corte</p>
-  <p class="hero-intro">Estado en que el nimeo queda saturado por patrones vibratorios densos, propios o proyectados, hasta condicionar la percepción, el ánimo y la claridad mental de forma sostenida.</p>
-  <div class="hero-links">
-    <a href="aura_sucia.html" class="hero-cta">◐ Aura Sucia</a>
-    <a href="tipos_ataques_energeticos.html" class="hero-cta">✦ Tipos de Ataques Energéticos</a>
-  </div>
-</section>
+      <h2>Señales de Envenenamiento</h2>
+      <ul>
+        <li>Pensamientos intrusivos recurrentes.</li>
+        <li>Sensación de "mente contaminada".</li>
+        <li>Dificultad para sostener la intención.</li>
+        <li>Descenso progresivo del nivel vibracional.</li>
+        <li>Aumento de dolencias físicas sin causa médica.</li>
+      </ul>
 
-<div class="card">
-  <div class="card-title"><span class="num">1</span>Dos Vías de Origen</div>
-  <div class="subcapa">
-    <div class="subcapa-titulo">Vía interna — autocontaminación</div>
-    <p>Pensamiento obsesivo, miedo recurrente o culpa sostenida que el propio sistema genera y realimenta, densificando progresivamente las capas áuricas sin intervención externa. Es la misma mecánica que describe <a href="aura_sucia.html">Aura Sucia</a>: acumulación pasiva, no presencia consciente ajena.</p>
-  </div>
-  <div class="subcapa">
-    <div class="subcapa-titulo">Vía externa — proyección o inserción</div>
-    <p>Una conciencia de baja vibración proyecta directamente sobre el nimeo del ser, o se inserta un patrón durante estados de apertura (sueño, fatiga, baja vibración), que luego se activa como pensamiento intrusivo. Catalogado en <a href="tipos_ataques_energeticos.html">Tipos de Ataques Energéticos</a> y, en su variante onírica, en <a href="ataques_energeticos_suenos.html">Ataques Energéticos en los Sueños</a>.</p>
-  </div>
-</div>
+      <h2>Diagnóstico Radiestésico</h2>
+      <p>Se mide el nivel Bovis del cuerpo mental y del nimeo central. Un nivel por debajo de 5.000 Bovis sostenido indica envenenamiento activo. Se utiliza la <a href="tabla_radiestesica_seres_oscuridad.html">Tabla Radiestésica</a> para determinar la fuente.</p>
 
-<div class="card">
-  <div class="card-title"><span class="num">2</span>Diferenciación Rápida</div>
-  <table class="tabla-ser-uno">
-    <tr><th>Fenómeno</th><th>Naturaleza</th><th>Señal distintiva</th></tr>
-    <tr><td class="criterio">Aura Sucia</td><td>Acumulación pasiva, sin patrón activo ni intención</td><td>Se resuelve en una sesión de limpieza; no regresa con la misma intensidad</td></tr>
-    <tr class="critica"><td class="criterio">Envenenamiento Psíquico</td><td>Patrón denso ya activo, propio o proyectado, que condiciona percepción y ánimo</td><td>Persiste o reaparece tras la limpieza si no se identifica el origen</td></tr>
-    <tr><td class="criterio">Implante Onírico</td><td>Inserción puntual durante REM, activación diferida en vigilia</td><td>Pensamiento intrusivo repentino, sin causa identificable en la vigilia</td></tr>
-  </table>
-</div>
+      <h2>Protocolo de Corte</h2>
+      <div class="paso"><h4>1. Reconocimiento</h4><p>Identificar el patrón específico: ¿es propio o proyectado? ¿Desde cuándo opera?</p></div>
+      <div class="paso"><h4>2. Corte del ducto</h4><p>Si es proyectado, cortar el ducto energético con el emisor mediante decreto de separación.</p></div>
+      <div class="paso"><h4>3. Disolución del nimeo denso</h4><p>Invocar el <a href="rayo_cristico.html">Rayo Crístico</a> para disolver la estructura del nimeo contaminado.</p></div>
+      <div class="paso"><h4>4. Transmutación emocional</h4><p>Si es propio, procesar la emoción raíz mediante los decretos de transmutación.</p></div>
+      <div class="paso"><h4>5. Sello de protección</h4><p>Reforzar el campo mental con luz violeta y sellar con el Rayo Crístico.</p></div>
 
-<div class="card">
-  <div class="card-title"><span class="num">3</span>Diagnóstico</div>
-  <div class="subcapa">
-    <div class="subcapa-titulo">Lectura radiestésica</div>
-    <p>Uso del péndulo para determinar si la densidad detectada corresponde a residuo pasivo o a un patrón con impulso propio de subsistencia — el mismo criterio que separa un Aura Sucia de una larva D-2.</p>
-  </div>
-  <div class="subcapa">
-    <div class="subcapa-titulo">Escala Bovis</div>
-    <p>Medición antes de iniciar cualquier protocolo, para tener línea base y poder comparar el resultado tras el corte y la transmutación.</p>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title"><span class="num">4</span>Protocolo de Corte y Transmutación</div>
-  <div class="protocol-phase">
-    <div class="phase-title">Fase 1 · Sellado Áurico Previo</div>
-    <div class="phase-content"><ul><li>Sellar el campo antes de intervenir, para evitar que la densidad se desplace a otra capa durante el proceso.</li><li>Registrar Bovis inicial antes de sellar.</li></ul></div>
-  </div>
-  <div class="protocol-phase">
-    <div class="phase-title">Fase 2 · Decreto de Corte</div>
-    <div class="phase-content"><ul><li>Declaración consciente dirigida al origen identificado (interno o externo).</li></ul></div>
-    <div class="mantra-box">"Reconozco este patrón como ajeno a mi frecuencia natural. Lo suelto, lo corto y no le doy más sostén."</div>
-  </div>
-  <div class="protocol-phase">
-    <div class="phase-title">Fase 3 · Invocación al Rayo Crístico</div>
-    <div class="phase-content"><ul><li>Canal de transmutación dirigido al punto donde se localizó la densidad.</li></ul></div>
-  </div>
-  <div class="protocol-phase">
-    <div class="phase-title">Fase 4 · Bovis de Contraste y Cierre</div>
-    <div class="phase-content"><ul><li>Nueva medición para confirmar el ascenso vibracional.</li><li>Si el patrón reaparece en 24-48 horas, revisar la jerarquía D-1/D-2 en lugar de tratarlo como envenenamiento simple.</li></ul></div>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title"><span class="num">◈</span>Relación con la Jerarquía D-1 a D-8/9</div>
-  <p class="card-body">El envenenamiento psíquico no constituye un nivel propio dentro de la jerarquía D-1 a D-8/9; es un estado del campo que puede darse de forma independiente (autocontaminación) o como efecto colateral de una presencia de nivel D-1 o D-2. Si el protocolo de corte no resuelve el patrón, corresponde revisar la jerarquía para descartar la presencia de un residuo (D-1) o una larva con impulso de auto-perpetuación (D-2) sostenida en el mismo campo.</p>
-</div>
-
-<footer>
-  <p>El Ser Uno · Ataques y Defensa Energética</p>
-</footer>
-
-</div>
-
-<script>
-(function(){
-  const sf=document.getElementById('starfield');
-  for(let i=0;i<110;i++){
-    const s=document.createElement('div'); s.className='star';
-    const size=Math.random()*2+0.5;
-    s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s`;
-    sf.appendChild(s);
-  }
-})();
-</script>
+      <blockquote>"El envenenamiento psíquico no se cura con fuerza de voluntad: se cura con discernimiento y con la frecuencia correcta aplicada en el momento exacto."</blockquote>
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
