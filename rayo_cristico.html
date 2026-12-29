@@ -1,337 +1,91 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rayo Crístico | El Ser Uno</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --oro: #9fc9ff;
-    --oro-claro: #eef6ff;
-    --violeta: #1e3a68;
-    --violeta-claro: #6fa3e0;
-    --fondo1: #04060f;
-    --texto: #dce6f5;
-  }
-  * { box-sizing: border-box; margin:0; padding:0; }
-  body{
-    background: radial-gradient(ellipse at top, #0c1a3a 0%, var(--fondo1) 60%, #000 100%);
-    color: var(--texto);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 19px;
-    line-height: 1.7;
-    min-height: 100vh;
-    background-attachment: fixed;
-    overflow-x: hidden;
-    position: relative;
-  }
-  body::before{
-    content:"";
-    position: fixed; inset:0;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent),
-      radial-gradient(1px 1px at 70% 60%, #fff6 50%, transparent),
-      radial-gradient(2px 2px at 40% 80%, #fff5 50%, transparent),
-      radial-gradient(1px 1px at 90% 20%, #fff7 50%, transparent),
-      radial-gradient(1px 1px at 55% 45%, #fff5 50%, transparent),
-      radial-gradient(2px 2px at 15% 65%, #fff4 50%, transparent);
-    background-size: 400px 400px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.6;
-  }
-
-  header{
-    text-align: center;
-    padding: 70px 20px 30px;
-    position: relative;
-    z-index: 1;
-  }
-  .rayo-viga{
-    width: 2px; height: 90px; margin: 0 auto 20px;
-    background: linear-gradient(180deg, transparent, var(--oro-claro), var(--violeta-claro), transparent);
-    box-shadow: 0 0 30px 4px rgba(159,201,255,0.5);
-  }
-  nav.breadcrumb{
-    text-align: center;
-    font-size: 0.9em;
-    color: var(--violeta-claro);
-    margin-bottom: 6px;
-    position: relative;
-    z-index: 1;
-  }
-  nav.breadcrumb a{ color: var(--oro); text-decoration: none; }
-  nav.breadcrumb a:hover{ text-decoration: underline; }
-
-  h1{
-    font-family: 'Cinzel Decorative', cursive;
-    font-size: 3em;
-    background: linear-gradient(120deg, var(--oro-claro), var(--oro), var(--violeta-claro));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 0 30px rgba(159,201,255,0.3);
-    letter-spacing: 3px;
-    margin-bottom: 14px;
-  }
-  .subtitulo{
-    font-style: italic;
-    color: var(--violeta-claro);
-    font-size: 1.15em;
-    letter-spacing: 1px;
-  }
-  .linea-divisoria{
-    width: 260px;
-    height: 2px;
-    margin: 30px auto;
-    background: linear-gradient(90deg, transparent, var(--oro), var(--violeta-claro), var(--oro), transparent);
-  }
-
-  main{
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 24px 100px;
-    position: relative;
-    z-index: 1;
-  }
-
-  section.bloque{
-    margin-top: 50px;
-    background: linear-gradient(160deg, rgba(18,10,36,0.5), rgba(5,3,10,0.7));
-    border: 1px solid rgba(159,201,255,0.25);
-    border-radius: 14px;
-    padding: 32px 30px;
-  }
-  h2.titulo-bloque{
-    font-family: 'Cinzel Decorative', cursive;
-    font-size: 1.4em;
-    color: var(--oro);
-    letter-spacing: 1px;
-    border-bottom: 1px solid rgba(159,201,255,0.25);
-    padding-bottom: 14px;
-    margin-bottom: 20px;
-  }
-  h3.subtitulo-bloque{
-    font-family: 'Cinzel Decorative', cursive;
-    font-size: 1em;
-    color: var(--violeta-claro);
-    margin: 22px 0 6px;
-    font-weight: 400;
-  }
-  p{ color: var(--texto); }
-
-  .principio-cita{
-    font-style: italic;
-    color: var(--oro-claro);
-    text-align: center;
-    font-size: 1.05em;
-    padding: 16px 10px;
-    border-top: 1px solid rgba(159,201,255,0.25);
-    border-bottom: 1px solid rgba(159,201,255,0.25);
-    margin: 22px 0;
-  }
-
-  .nivel{
-    border-left: 3px solid var(--oro);
-    padding: 14px 20px;
-    margin: 18px 0;
-    background: rgba(159,201,255,0.05);
-    border-radius: 0 10px 10px 0;
-  }
-  .nivel.puente{ border-left-color: var(--violeta-claro); }
-  .nivel.encarnado{ border-left-color: #8ecae0; }
-  .nivel h3{ margin-top:0; }
-
-  .grid-tarjetas{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-    margin-top: 8px;
-  }
-  .mini-tarjeta{
-    background: linear-gradient(160deg, rgba(18,10,36,0.85), rgba(5,3,10,0.92));
-    border: 1px solid rgba(159,201,255,0.25);
-    border-radius: 12px;
-    padding: 18px 20px;
-  }
-  .mini-tarjeta h3{
-    font-family: 'Cinzel Decorative', cursive;
-    font-size: 0.95em;
-    color: var(--oro-claro);
-    font-weight: 400;
-    margin-bottom: 8px;
-  }
-  .mini-tarjeta p{
-    font-size: 0.92em;
-    opacity: 0.88;
-  }
-
-  .protocolo{
-    counter-reset: paso;
-    list-style: none;
-    margin-top: 10px;
-  }
-  .protocolo li{
-    counter-increment: paso;
-    position: relative;
-    padding: 14px 0 14px 54px;
-    border-bottom: 1px solid rgba(159,201,255,0.15);
-  }
-  .protocolo li:last-child{ border-bottom: none; }
-  .protocolo li::before{
-    content: counter(paso);
-    position: absolute; left:0; top:12px;
-    width: 34px; height: 34px;
-    border: 1px solid var(--oro);
-    border-radius: 50%;
-    display: flex; align-items:center; justify-content:center;
-    font-family: 'Cinzel Decorative', cursive;
-    color: var(--oro-claro);
-    font-size: 0.85em;
-  }
-  .protocolo strong{ color: var(--oro-claro); }
-
-  .nota{
-    margin-top: 20px;
-    font-size: 0.92em;
-    color: var(--violeta-claro);
-    border-left: 2px solid var(--violeta-claro);
-    padding-left: 16px;
-    font-style: italic;
-  }
-
-  .enlaces-relacionados{
-    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;
-  }
-  .enlaces-relacionados a{
-    display: inline-block;
-    padding: 9px 18px;
-    border: 1px solid var(--oro);
-    border-radius: 30px;
-    color: var(--oro-claro);
-    text-decoration: none;
-    font-size: 0.92em;
-    transition: all 0.3s ease;
-  }
-  .enlaces-relacionados a:hover{
-    background: rgba(159,201,255,0.12);
-    box-shadow: 0 0 20px rgba(159,201,255,0.15);
-  }
-
-  footer{
-    text-align: center;
-    padding: 30px;
-    color: rgba(232,224,240,0.4);
-    font-size: 0.85em;
-    position: relative;
-    z-index: 1;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rayo Crístico | El Ser Uno</title>
+  <meta name="description" content="La frecuencia madre que sostiene la jerarquía de luz: naturaleza, relación jerárquica y protocolo defensivo transversal.">
+  <meta property="og:title" content="Rayo Crístico | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/rayo_cristico.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido blockquote{border-left:3px solid var(--gold);background:rgba(10,14,39,0.6);padding:1.5rem;margin:2rem 0;border-radius:0 8px 8px 0;font-style:italic;color:var(--star-white);}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+  </style>
 </head>
 <body>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
+  <main>
+    <h1 class="articulo-titulo">Rayo Crístico</h1>
+    <p class="articulo-subtitulo">La frecuencia madre que sostiene la jerarquía de luz</p>
+    <article class="contenido">
+      <h2>Naturaleza del Rayo Crístico</h2>
+      <p>El <strong>Rayo Crístico</strong> es la frecuencia madre que emana directamente de la Fuente Creadora y sostiene toda la estructura de la jerarquía de luz. No es una energía más dentro del espectro vibracional: es el <strong>puente vivo</strong> entre lo Absoluto y lo manifestado, el canal por el cual la voluntad del Padre Creador se traduce en luz operativa para los mundos.</p>
+      <p>Su presencia es lo que permite que las jerarquías superiores —Eloín, Logos Planetario, razas estelares de luz— mantengan coherencia, propósito y alineación con el diseño original. Sin el Rayo Crístico, no hay orden cósmico posible.</p>
 
-<header>
-  <div class="rayo-viga"></div>
-  <nav class="breadcrumb"><a href="index.html">Biblioteca El Ser Uno</a> · Cuerpo Sutil y Capas Áuricas</nav>
-  <h1>Rayo Crístico</h1>
-  <div class="subtitulo">La frecuencia madre que sostiene la jerarquía de luz</div>
-  <div class="linea-divisoria"></div>
-</header>
+      <h2>Relación Jerárquica</h2>
+      <p>El Rayo Crístico se ubica en la cúspide de la estructura de luz y se despliega hacia abajo a través de distintos portadores:</p>
+      <ul>
+        <li><strong>Portadores encarnados:</strong> Seres de Luz en misión que canalizan directamente esta frecuencia hacia la Tierra.</li>
+        <li><strong>Civilizaciones estelares:</strong> Ayaplianos, Sirianos, Arcturianos y otras razas de luz que actúan como amplificadores del Rayo.</li>
+        <li><strong>Logos Planetario:</strong> Recibe y distribuye el Rayo hacia Gaia y sus reinos.</li>
+      </ul>
 
-<main>
+      <h2>Protocolo Defensivo Transversal</h2>
+      <p>El Rayo Crístico funciona como <strong>protocolo defensivo universal</strong> contra cualquier tipo de interferencia de la oscuridad. Su invocación consciente:</p>
+      <ul>
+        <li>Disuelve constructos etéricos interdimensionales.</li>
+        <li>Neutraliza implantes y activadores.</li>
+        <li>Restaura el Campo Toroidal dañado.</li>
+        <li>Protege el vínculo de Llama Gemela.</li>
+        <li>Reintegra la esencia en casos de suplantación.</li>
+      </ul>
 
-  <section class="bloque">
-    <h2 class="titulo-bloque">Naturaleza vibracional</h2>
-    <p>El Rayo Crístico no es un "rayo de luz" en sentido literal, sino una banda de frecuencia muy elevada dentro del espectro de emanaciones que sostienen la creación. Se ubica cerca de la cúspide de la escala evolutiva, en relación directa con los niveles más altos de consciencia unificada — cerca de donde vibran Eloín y el Logos Planetario.</p>
+      <blockquote>"Invocar el Rayo Crístico no es pedir protección: es recordar quién eres y alinearte con la frecuencia que siempre te ha sostenido."</blockquote>
 
-    <h3 class="subtitulo-bloque">Transmutador</h3>
-    <p>Disuelve densidad, karma cristalizado y memorias de dolor almacenadas en los cuerpos sutiles.</p>
+      <h2>Decretos de Activación</h2>
+      <p>Los decretos del Procedimiento del Ser Uno están diseñados para anclar el Rayo Crístico en los cinco cuerpos sutiles. Su repetición consciente, acompañada de intención pura, activa la fusión temporal del Ser de Luz con esta frecuencia madre.</p>
 
-    <h3 class="subtitulo-bloque">Activador</h3>
-    <p>Despierta códigos dormidos en el ADN espiritual y en las capas áuricas, especialmente relacionados con la memoria del origen estelar del ser.</p>
-
-    <h3 class="subtitulo-bloque">Protector</h3>
-    <p>Al elevar la vibración del campo áurico, actúa como escudo natural frente a entidades o ataques de baja frecuencia, porque estas no pueden sostenerse en presencia de esa intensidad lumínica.</p>
-  </section>
-
-  <section class="bloque">
-    <h2 class="titulo-bloque">Relación jerárquica</h2>
-    <p>No ocupa un peldaño en la jerarquía de seres de luz — es el <strong>sustrato vibracional</strong> que la atraviesa, como una columna vertical que conecta distintos niveles en lugar de habitar un punto fijo de la escala.</p>
-
-    <div class="nivel fuente">
-      <h3>Nivel Fuente — Eloín / Logos Planetario</h3>
-      <p>Aquí el Rayo Crístico no se recibe, se <em>es</em>. Estos seres no canalizan la frecuencia como algo externo: su propia naturaleza está compuesta por ella. Son el punto más cercano a la frecuencia pura dentro del sistema planetario.</p>
-    </div>
-
-    <div class="nivel puente">
-      <h3>Nivel Puente — Ayaplianos e inteligencias intermedias</h3>
-      <p>Aquí el Rayo Crístico se transforma en información transmisible: códigos, geometrías, comandos estelares. Estos seres actúan como traductores, bajando la frecuencia pura a formatos que otros niveles puedan integrar sin sobrecarga.</p>
-    </div>
-
-    <div class="nivel encarnado">
-      <h3>Nivel Encarnado — seres humanos de luz</h3>
-      <p>Aquí se recibe de forma parcial y progresiva, según el grado de purificación áurica alcanzado. En los niveles evolutivos más altos, deja de ser algo "recibido" y pasa a ser algo "encarnado": el ser se convierte en un punto de anclaje activo de esa frecuencia en el plano físico.</p>
-    </div>
-
-    <p class="principio-cita">A mayor jerarquía (Fuente → Puente → Encarnado), menos filtrada está la frecuencia; a menor jerarquía, más necesita de intermediarios y protocolos.</p>
-
-    <p>Esto explica por qué el contacto directo y sostenido con el Rayo Crístico en niveles evolutivos bajos suele sentirse abrumador o desestabilizante, y por qué normalmente llega de forma gradual o en destellos puntuales. El Rayo Crístico no es "un ser más" dentro de la jerarquía — es el hilo conductor que explica por qué esos seres son de luz, y no simplemente poderosos o antiguos.</p>
-  </section>
-
-  <section class="bloque">
-    <h2 class="titulo-bloque">Capítulo defensivo — protocolo transversal</h2>
-    <p class="principio-cita">El Rayo Crístico no combate ataques — los vuelve insostenibles. Su función defensiva es por incompatibilidad vibracional, no por confrontación directa. No se invoca como arma, sino como entorno.</p>
-
-    <div class="grid-tarjetas">
-      <div class="mini-tarjeta">
-        <h3>Ataques dimensionales</h3>
-        <p>Sella los puntos de anclaje interdimensional del campo áurico, dificultando que entidades de otras densidades encuentren una puerta de entrada.</p>
-      </div>
-      <div class="mini-tarjeta">
-        <h3>Ataques fractales</h3>
-        <p>Al ser una frecuencia coherente y no replicable, actúa como disruptor de patrones fractales parasitarios que necesitan densidad repetible para propagarse.</p>
-      </div>
-      <div class="mini-tarjeta">
-        <h3>Ataques oníricos (27 tipos)</h3>
-        <p>Anclado antes de dormir — visualización e intención en el corazón — crea una firma vibracional que filtra el acceso durante el sueño.</p>
-      </div>
-      <div class="mini-tarjeta">
-        <h3>Ataques estelares</h3>
-        <p>Se conecta con el Nivel Puente: puede combinarse con comandos estelares específicos para reforzar el campo contra interferencias de origen estelar denso.</p>
-      </div>
-      <div class="mini-tarjeta">
-        <h3>Implantes por capa áurica</h3>
-        <p>No se recomienda como método de remoción — eso requiere trabajo específico capa por capa — pero sí como sellado posterior, para evitar reinserción.</p>
-      </div>
-    </div>
-
-    <h3 class="subtitulo-bloque" style="margin-top:30px;">Protocolo sugerido</h3>
-    <ol class="protocolo">
-      <li><strong>Anclaje</strong> — invocación en el corazón, visualizando una columna dorada-blanca que desciende desde la corona.</li>
-      <li><strong>Expansión</strong> — visualizar el Rayo llenando las siete capas áuricas, capa por capa.</li>
-      <li><strong>Sellado</strong> — intención de cierre: "sellando este campo en frecuencia crística", como cierre de cualquier sesión de limpieza o protección.</li>
-    </ol>
-
-    <p class="nota">Este protocolo no sustituye el trabajo específico de cada categoría de ataque — funciona como capa protectora general, aplicable antes o después de cualquier protocolo puntual ya documentado en la biblioteca.</p>
-  </section>
-
-  <section class="bloque">
-    <h2 class="titulo-bloque">Enlaces relacionados</h2>
-    <div class="enlaces-relacionados">
-      <a href="jerarquia_seres_luz.html">Jerarquía de Seres de Luz</a>
-      <a href="catalogo_completo_ataques_energeticos.html">Catálogo Completo de Ataques Energéticos</a>
-      <a href="implantes_por_capa_aurica.html">Implantes por Capa Áurica</a>
-      <a href="comandos_estelares.html">Comandos Estelares</a>
-      <a href="ataques_energeticos_suenos.html">Ataques Energéticos en Sueños</a>
-      <a href="ataques_fractales.html">Ataques Fractales</a>
-      <a href="evolucion-energetica.html">Sistema de Evolución Energética</a>
-    </div>
-  </section>
-
-</main>
-
-<footer>El Ser Uno · Biblioteca de Conocimiento Esotérico</footer>
-
+      <h2>Señales de su Presencia</h2>
+      <ul>
+        <li>Sensación de expansión en el campo cardíaco.</li>
+        <li>Claridad mental súbita y discernimiento agudo.</li>
+        <li>Calor ascendente desde la base de la columna.</li>
+        <li>Percepción de una presencia amorosa y protectora.</li>
+        <li>Disolución inmediata de interferencias densas.</li>
+      </ul>
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
