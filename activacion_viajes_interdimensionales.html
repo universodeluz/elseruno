@@ -1,244 +1,132 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Activación de Viajes Interdimensionales | El Ser Uno</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --azul-celestial:#4fa3d9;
-    --blanco-estelar:#f2f6fb;
-    --azul-profundo:#050b18;
-    --azul-medio:#0c1830;
-    --azul-carta:rgba(20,35,66,0.55);
-    --borde-glass:rgba(150,190,255,0.18);
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:
-      radial-gradient(ellipse at 20% 10%, rgba(79,163,217,0.15), transparent 50%),
-      radial-gradient(ellipse at 80% 90%, rgba(120,90,220,0.12), transparent 50%),
-      var(--azul-profundo);
-    color:var(--blanco-estelar);
-    font-family:'Cormorant Garamond', serif;
-    font-size:19px;
-    line-height:1.7;
-    min-height:100vh;
-  }
-  .stars{
-    position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, white, transparent),
-      radial-gradient(1px 1px at 60% 70%, white, transparent),
-      radial-gradient(2px 2px at 80% 20%, white, transparent),
-      radial-gradient(1px 1px at 40% 85%, white, transparent),
-      radial-gradient(1px 1px at 90% 55%, white, transparent),
-      radial-gradient(1px 1px at 10% 65%, white, transparent);
-    background-repeat:repeat;
-    background-size:400px 400px;
-    opacity:0.5;
-  }
-  header{
-    position:relative; z-index:1;
-    text-align:center;
-    padding:70px 20px 40px;
-  }
-  h1{
-    font-family:'Cinzel Decorative', serif;
-    font-size:2.1em;
-    background:linear-gradient(90deg, var(--azul-celestial), var(--blanco-estelar));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    margin:0 0 10px;
-  }
-  .subtitulo{
-    color:var(--azul-celestial);
-    font-style:italic;
-    font-size:1.15em;
-    max-width:700px;
-    margin:0 auto;
-  }
-  main{
-    position:relative; z-index:1;
-    max-width:820px;
-    margin:0 auto;
-    padding:20px 24px 100px;
-  }
-  .intro{
-    background:var(--azul-carta);
-    border:1px solid var(--borde-glass);
-    backdrop-filter:blur(10px);
-    border-radius:16px;
-    padding:26px 30px;
-    margin-bottom:40px;
-  }
-  h2{
-    font-family:'Cinzel Decorative', serif;
-    font-size:1.3em;
-    color:var(--azul-celestial);
-    border-bottom:1px solid var(--borde-glass);
-    padding-bottom:10px;
-    margin-top:0;
-  }
-  .fase{
-    background:var(--azul-carta);
-    border:1px solid var(--borde-glass);
-    backdrop-filter:blur(10px);
-    border-radius:16px;
-    padding:26px 30px;
-    margin-bottom:26px;
-    transition:transform 0.3s ease, border-color 0.3s ease;
-  }
-  .fase:hover{
-    transform:translateY(-3px);
-    border-color:rgba(150,190,255,0.4);
-  }
-  .fase-numero{
-    display:inline-block;
-    font-family:'Cinzel Decorative', serif;
-    color:var(--azul-profundo);
-    background:var(--azul-celestial);
-    border-radius:50%;
-    width:34px; height:34px;
-    line-height:34px;
-    text-align:center;
-    font-size:0.9em;
-    margin-right:10px;
-  }
-  .fase h3{
-    font-family:'Cinzel Decorative', serif;
-    font-size:1.05em;
-    color:var(--blanco-estelar);
-    display:inline-block;
-    vertical-align:middle;
-    margin:0;
-  }
-  ul{padding-left:22px;}
-  li{margin-bottom:8px;}
-  .nota{
-    background:rgba(79,60,160,0.18);
-    border-left:3px solid var(--azul-celestial);
-    border-radius:8px;
-    padding:18px 22px;
-    margin:36px 0;
-    font-style:italic;
-  }
-  .cruzados{
-    margin-top:50px;
-  }
-  .cruzados h2{color:var(--blanco-estelar);}
-  .enlaces{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-  }
-  .enlaces a{
-    color:var(--blanco-estelar);
-    text-decoration:none;
-    background:rgba(79,163,217,0.12);
-    border:1px solid var(--borde-glass);
-    padding:10px 16px;
-    border-radius:10px;
-    font-size:0.95em;
-    transition:background 0.3s ease, border-color 0.3s ease;
-  }
-  .enlaces a:hover{
-    background:rgba(79,163,217,0.25);
-    border-color:var(--azul-celestial);
-  }
-  footer{
-    text-align:center;
-    padding:30px;
-    color:rgba(242,246,251,0.5);
-    font-size:0.85em;
-    position:relative; z-index:1;
-  }
-  a.volver{
-    display:inline-block;
-    margin-bottom:30px;
-    color:var(--azul-celestial);
-    text-decoration:none;
-    font-size:0.95em;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activación de Viajes Interdimensionales | El Ser Uno</title>
+  <meta name="description" content="El desacople consciente hacia planos superiores, guiado por la Llama Crística Universal. Las cuatro fases del proceso de viaje interdimensional.">
+  <meta property="og:title" content="Activación de Viajes Interdimensionales | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/activacion_viajes_interdimensionales.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido h3{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.3rem;margin-top:2rem;margin-bottom:0.8rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido a{color:var(--gold);text-decoration:none;}
+    .contenido a:hover{text-decoration:underline;}
+    .contenido blockquote{border-left:3px solid var(--gold);background:rgba(10,14,39,0.6);padding:1.5rem;margin:2rem 0;border-radius:0 8px 8px 0;font-style:italic;color:var(--star-white);}
+    .intro{background:linear-gradient(160deg,rgba(44,27,77,0.3),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.25);border-radius:10px;padding:28px 30px;margin-bottom:2rem;}
+    .fase{background:rgba(10,14,39,0.5);border:1px solid rgba(138,149,189,0.2);border-left:3px solid var(--gold);border-radius:8px;padding:22px 26px;margin-bottom:20px;}
+    .fase-numero{display:inline-block;font-family:'Cinzel Decorative',serif;color:var(--void);background:var(--gold);border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-size:0.9em;margin-right:10px;}
+    .fase h3{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.3rem;display:inline;vertical-align:middle;margin:0;}
+    .nota{background:rgba(44,27,77,0.3);border-left:3px solid var(--gold);border-radius:8px;padding:18px 22px;margin:36px 0;font-style:italic;color:var(--texto-dim);}
+    .nota strong{color:var(--gold-soft);font-style:normal;}
+    .enlaces{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.5rem;}
+    .enlaces a{color:var(--gold-soft);text-decoration:none;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);padding:10px 16px;border-radius:10px;font-size:0.95em;transition:background 0.3s ease,border-color 0.3s ease;}
+    .enlaces a:hover{background:rgba(212,175,55,0.2);border-color:var(--gold);}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}}
+  </style>
 </head>
 <body>
-<div class="stars"></div>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior">
+    <a href="index.html" class="btn-volver">← Volver a la Biblioteca</a>
+  </nav>
+  <main>
+    <h1 class="articulo-titulo">Activación de Viajes Interdimensionales</h1>
+    <p class="articulo-subtitulo">El desacople consciente hacia planos superiores, guiado por la Llama Crística Universal</p>
+    <article class="contenido">
 
-<header>
-  <h1>Activación de Viajes Interdimensionales</h1>
-  <p class="subtitulo">El desacople consciente hacia planos superiores, guiado por la Llama Crística Universal</p>
-</header>
+      <div class="intro">
+        <p>El viaje interdimensional, dentro de El Ser Uno, no se concibe como un desplazamiento espacial sino como un <strong>reajuste de frecuencia</strong>: la conciencia se sintoniza con capas de realidad distintas a la tercera dimensión mientras el cuerpo físico permanece anclado. La Llama Crística Universal actúa aquí como llave vibracional, ya que su fuego es el mismo presente en todos los planos de existencia.</p>
+      </div>
 
-<main>
-  <a class="volver" href="index.html">&larr; Volver al índice</a>
+      <h2>Las Cuatro Fases del Proceso</h2>
 
-  <div class="intro">
-    <p>El viaje interdimensional, dentro de El Ser Uno, no se concibe como un desplazamiento espacial sino como un <strong>reajuste de frecuencia</strong>: la conciencia se sintoniza con capas de realidad distintas a la tercera dimensión mientras el cuerpo físico permanece anclado. La Llama Crística Universal actúa aquí como llave vibracional, ya que su fuego es el mismo presente en todos los planos de existencia.</p>
-  </div>
+      <div class="fase">
+        <span class="fase-numero">1</span><h3>Preparación Vibracional</h3>
+        <ul>
+          <li>Elevación del nivel vibracional del Ser de Luz hasta el umbral mínimo requerido.</li>
+          <li>Limpieza previa de las capas áuricas: implantes, anclajes o adecuaciones vibracionales deficientes pueden hacer fallar el proceso o abrir acceso indeseado.</li>
+          <li>Estabilización emocional — la disonancia entre cuerpo emocional y mental ancla al ser en la 3D incluso con intención firme de partir.</li>
+        </ul>
+      </div>
 
-  <h2>Las Cuatro Fases del Proceso</h2>
+      <div class="fase">
+        <span class="fase-numero">2</span><h3>Activación del Canal</h3>
+        <ul>
+          <li>Invocación de la Llama Crística Universal como frecuencia base — no como combustible, sino como sintonizador.</li>
+          <li>Uso de Comandos Estelares como disparadores; cada uno podría corresponder a una coordenada dimensional distinta.</li>
+          <li>Códigos Agesta y Números Sagrados funcionan como llaves que abren el canal hacia una dimensión específica, de forma análoga a una frecuencia de radio.</li>
+        </ul>
+      </div>
 
-  <div class="fase">
-    <span class="fase-numero">1</span><h3>Preparación Vibracional</h3>
-    <ul>
-      <li>Elevación del nivel vibracional del Ser de Luz hasta el umbral mínimo requerido</li>
-      <li>Limpieza previa de las capas áuricas: implantes, anclajes o adecuaciones vibracionales deficientes pueden hacer fallar el proceso o abrir acceso indeseado</li>
-      <li>Estabilización emocional — la disonancia entre cuerpo emocional y mental ancla al ser en la 3D incluso con intención firme de partir</li>
-    </ul>
-  </div>
+      <div class="fase">
+        <span class="fase-numero">3</span><h3>Desacople de Conciencia</h3>
+        <ul>
+          <li>La conciencia se desplaza o expande mientras el cuerpo físico permanece anclado.</li>
+          <li>Diferencia clave con la proyección astral común: aquí se accede deliberadamente a capas superiores donde residen el propio Logos o razas estelares afines.</li>
+          <li>Se mantiene el hilo dorado de conexión con el cuerpo físico para evitar desorientación o vulnerabilidad energética.</li>
+        </ul>
+      </div>
 
-  <div class="fase">
-    <span class="fase-numero">2</span><h3>Activación del Canal</h3>
-    <ul>
-      <li>Invocación de la Llama Crística Universal como frecuencia base — no como combustible, sino como sintonizador</li>
-      <li>Uso de Comandos Estelares como disparadores; cada uno podría corresponder a una coordenada dimensional distinta</li>
-      <li>Códigos Agesta y Números Sagrados funcionan como llaves que abren el canal hacia una dimensión específica, de forma análoga a una frecuencia de radio</li>
-    </ul>
-  </div>
+      <div class="fase">
+        <span class="fase-numero">4</span><h3>Retorno e Integración</h3>
+        <ul>
+          <li>Reanclaje gradual en el cuerpo físico.</li>
+          <li>Integración de la experiencia — la información recibida puede requerir tiempo de decodificación antes de ser conscientemente accesible.</li>
+          <li>Verificación de que ningún implante o entidad haya quedado adherido durante el tránsito.</li>
+        </ul>
+      </div>
 
-  <div class="fase">
-    <span class="fase-numero">3</span><h3>Desacople de Conciencia</h3>
-    <ul>
-      <li>La conciencia se desplaza o expande mientras el cuerpo físico permanece anclado</li>
-      <li>Diferencia clave con la proyección astral común: aquí se accede deliberadamente a capas superiores donde residen el propio Logos o razas estelares afines</li>
-      <li>Se mantiene el hilo dorado de conexión con el cuerpo físico para evitar desorientación o vulnerabilidad energética</li>
-    </ul>
-  </div>
+      <div class="nota">
+        <strong>Nota de contraste:</strong> los accesos interdimensionales inducidos por seres de la jerarquía oscura (D-1 a D-8/9) no requieren la Llama Crística, sino mecanismos de control o succión energética. Un viaje legítimo se reconoce porque deja al ser más coherente — nunca más disperso o debilitado.
+      </div>
 
-  <div class="fase">
-    <span class="fase-numero">4</span><h3>Retorno e Integración</h3>
-    <ul>
-      <li>Reanclaje gradual en el cuerpo físico</li>
-      <li>Integración de la experiencia — la información recibida puede requerir tiempo de decodificación antes de ser conscientemente accesible</li>
-      <li>Verificación de que ningún implante o entidad haya quedado adherido durante el tránsito</li>
-    </ul>
-  </div>
+      <h2>Temas Relacionados</h2>
+      <div class="enlaces">
+        <a href="rayo_cristico.html">Rayo Crístico</a>
+        <a href="nivel_vibracional_ser_luz.html">Nivel Vibracional del Ser de Luz</a>
+        <a href="codigos_sagrados_agesta.html">Códigos Sagrados Agesta</a>
+        <a href="numeros_sagrados_ser_uno.html">Números Sagrados</a>
+        <a href="aura_sucia.html">Aura Sucia</a>
+        <a href="jerarquia_seres_oscuridad.html">Jerarquía de Seres de Oscuridad</a>
+        <a href="ayaplianos.html">Ayaplianos</a>
+        <a href="antarianos.html">Antarianos</a>
+      </div>
 
-  <div class="nota">
-    Nota de contraste: los accesos interdimensionales inducidos por seres de la jerarquía oscura (D-1 a D-8/9) no requieren la Llama Crística, sino mecanismos de control o succión energética. Un viaje legítimo se reconoce porque deja al ser más coherente — nunca más disperso o debilitado.
-  </div>
-
-  <div class="cruzados">
-    <h2>Temas Relacionados</h2>
-    <div class="enlaces">
-      <a href="rayo_cristico.html">Rayo Crístico</a>
-      <a href="nivel_vibracional_ser_luz.html">Nivel Vibracional del Ser de Luz</a>
-      <a href="comandos_estelares.html">Comandos Estelares</a>
-      <a href="codigos_sagrados_agesta.html">Códigos Sagrados Agesta</a>
-      <a href="numeros_sagrados_ser_uno.html">Números Sagrados</a>
-      <a href="aura_sucia.html">Aura Sucia</a>
-      <a href="jerarquia_seres_oscuridad.html">Jerarquía de Seres de Oscuridad</a>
-      <a href="ayaplianos.html">Ayaplianos</a>
-      <a href="antarianos.html">Antarianos</a>
-    </div>
-  </div>
-</main>
-
-<footer>El Ser Uno — Librería Esotérica Digital</footer>
-
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer>
+    <p>El Ser Uno · Activación de Viajes Interdimensionales</p>
+    <p>© 2026 · Todos los derechos reservados</p>
+  </footer>
+  <script>
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
