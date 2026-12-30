@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ataques Atemporales · El Ser Uno</title>
+<meta name="description" content="Daños colocados fuera de la línea temporal lineal: anclajes retroactivos, transversales y prospectivos. Solo los niveles superiores de la Jerarquía de Seres de Oscuridad pueden operar así.">
+<meta property="og:title" content="Ataques Atemporales · El Ser Uno">
+<meta property="og:url" content="https://universodeluz.github.io/elseruno/ataques_atemporales.html">
+<meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400&display=swap');
-
 :root {
   --bg:         #07070e;
   --surface:    #0e0e1c;
@@ -20,11 +24,9 @@
   --blanco:     #ddd8cc;
   --gris:       #7878a0;
   --gris-c:     #a0a0c0;
-
-  /* Colores por tipo de anclaje */
-  --retro:  #d06060;   /* rojo — pasado */
-  --trans:  #b080c0;   /* malva — paralelo */
-  --prosp:  #904040;   /* carmesí oscuro — futuro/civilizacional */
+  --retro:  #d06060;
+  --trans:  #b080c0;
+  --prosp:  #904040;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,7 +41,13 @@ body {
   min-height: 100vh;
 }
 
-/* ─── HERO ─── */
+#cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero {
   min-height: 100vh;
   display: flex;
@@ -50,6 +58,7 @@ body {
   padding: 3rem 2rem;
   position: relative;
   overflow: hidden;
+  z-index: 1;
 }
 .hero-bg {
   position: absolute;
@@ -181,13 +190,14 @@ body {
   border-bottom-color: var(--oro-dim);
 }
 
-/* ─── LINEA TEMPORAL VISUAL ─── */
 .linea-wrap {
   padding: 1.8rem 2rem;
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
+  position: relative;
+  z-index: 1;
 }
 .linea-track {
   position: relative;
@@ -217,11 +227,12 @@ body {
   letter-spacing: 0.08em;
 }
 
-/* ─── MAIN LAYOUT ─── */
 .main {
   max-width: 1000px;
   margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
+  position: relative;
+  z-index: 1;
 }
 
 .intro-bloque {
@@ -235,7 +246,6 @@ body {
 .intro-bloque p:last-child { margin-bottom: 0; }
 .intro-bloque strong { color: var(--blanco); }
 
-/* ─── TIPO CARD (mismo patrón que nivel-card) ─── */
 .tipo-card {
   margin-bottom: 1rem;
   border: 1px solid var(--border);
@@ -440,7 +450,6 @@ body {
 .jerarquia-nota a:hover { border-bottom-color: var(--oro); }
 .jerarquia-nota span { font-size: 0.88rem; color: var(--gris-c); }
 
-/* ─── PRINCIPIO UNIFICADOR ─── */
 .principio {
   background: linear-gradient(135deg, rgba(107,79,160,0.08) 0%, rgba(159,201,255,0.04) 100%);
   border: 1px solid var(--border-h);
@@ -464,6 +473,38 @@ body {
   color: var(--gris);
 }
 
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--oro);
+  color: var(--bg);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 15px rgba(159,201,255,0.4);
+  font-weight: bold;
+}
+#back-to-top.visible { opacity: 1; pointer-events: all; }
+#back-to-top:hover { transform: scale(1.1); }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: rgba(221,216,204,0.5);
+  font-size: 0.85em;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+}
+
 @media (max-width: 640px) {
   .datos-grid { grid-template-columns: 1fr 1fr; }
   .tipo-badges { display: none; }
@@ -473,7 +514,8 @@ body {
 </head>
 <body>
 
-<!-- HERO -->
+<canvas id="cosmos"></canvas>
+
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="orb">
@@ -497,7 +539,6 @@ body {
   </nav>
 </section>
 
-<!-- LINEA TEMPORAL -->
 <div class="linea-wrap">
   <div class="linea-track">
     <div class="linea-punto" style="left:18%; background:var(--retro); color:var(--retro);"></div>
@@ -518,7 +559,6 @@ body {
   <p>Por esta razón son más difíciles de detectar con las herramientas habituales de limpieza energética, que suelen operar sobre el aquí y ahora del consultante. El diagnóstico requiere revisar no solo el campo presente, sino los ecos que aparecen tras haber sido supuestamente sanados.</p>
 </div>
 
-<!-- ════════════════════════════════════ ANCLAJE RETROACTIVO ════ -->
 <div class="tipo-card" data-tipo="retroactivo">
   <div class="tipo-header" onclick="toggleTipo(this)">
     <span class="tipo-codigo">A-1</span>
@@ -571,7 +611,6 @@ body {
   </div>
 </div>
 
-<!-- ════════════════════════════════════ ANCLAJE TRANSVERSAL ════ -->
 <div class="tipo-card" data-tipo="transversal">
   <div class="tipo-header" onclick="toggleTipo(this)">
     <span class="tipo-codigo">A-2</span>
@@ -624,7 +663,6 @@ body {
   </div>
 </div>
 
-<!-- ════════════════════════════════════ ANCLAJE PROSPECTIVO ════ -->
 <div class="tipo-card" data-tipo="prospectivo">
   <div class="tipo-header" onclick="toggleTipo(this)">
     <span class="tipo-codigo">A-3</span>
@@ -677,7 +715,6 @@ body {
   </div>
 </div>
 
-<!-- PRINCIPIO UNIFICADOR -->
 <div class="principio">
   <blockquote>
     "El tiempo lineal es un acuerdo de la consciencia encarnada,<br>
@@ -688,7 +725,11 @@ body {
   <cite>— Principio Unificador · El Ser Uno</cite>
 </div>
 
-</div><!-- fin main -->
+</div>
+
+<button id="back-to-top" title="Volver arriba">↑</button>
+
+<footer>El Ser Uno — Librería Esotérica Digital</footer>
 
 <script>
 function toggleTipo(header) {
@@ -705,6 +746,81 @@ function switchTab(btn, tabName) {
   btn.classList.add('activo');
   cuerpo.querySelector(`.tab-content[data-tab="${tabName}"]`).classList.add('activo');
 }
+
+// Canvas cósmico
+(function(){
+  const c = document.getElementById('cosmos');
+  if (!c) return;
+  const x = c.getContext('2d');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { c.style.display = 'none'; return; }
+  let w, h, s = [], a, mx = 0, my = 0, v = true;
+  const C = { n: 180, d: 120, o: 0.15, p: 0.02, col: { a: '#eef3ff', b: '#d4af37', c: '#f2dfa0', d: '#9fc9ff', e: '#b89fff' } };
+  class S { constructor() { this.r(); }
+    r() {
+      this.x = Math.random() * w; this.y = Math.random() * h;
+      this.z = Math.random() * 3 + 0.5;
+      this.br = Math.random() * 1.5 + 0.3;
+      this.rd = this.br * this.z;
+      this.ts = Math.random() * 0.02 + 0.005;
+      this.to = Math.random() * Math.PI * 2;
+      const k = Object.keys(C.col);
+      this.c = C.col[k[Math.floor(Math.random() * k.length)]];
+      this.vx = (Math.random() - 0.5) * 0.05;
+      this.vy = (Math.random() - 0.5) * 0.05;
+    }
+    u(t) {
+      this.x += this.vx; this.y += this.vy;
+      this.dx = this.x + (mx - w / 2) * C.p * this.z;
+      this.dy = this.y + (my - h / 2) * C.p * this.z;
+      const tw = Math.sin(t * this.ts + this.to);
+      this.cr = this.rd * (0.7 + tw * 0.3);
+      this.op = 0.5 + tw * 0.5;
+      if (this.x < -10) this.x = w + 10; if (this.x > w + 10) this.x = -10;
+      if (this.y < -10) this.y = h + 10; if (this.y > h + 10) this.y = -10;
+    }
+    d() {
+      x.beginPath(); x.arc(this.dx, this.dy, this.cr, 0, Math.PI * 2);
+      x.fillStyle = this.c; x.globalAlpha = this.op; x.fill();
+      if (this.br > 1.2) {
+        x.beginPath(); x.arc(this.dx, this.dy, this.cr * 3, 0, Math.PI * 2);
+        const g = x.createRadialGradient(this.dx, this.dy, 0, this.dx, this.dy, this.cr * 3);
+        g.addColorStop(0, this.c); g.addColorStop(1, 'transparent');
+        x.fillStyle = g; x.globalAlpha = this.op * 0.3; x.fill();
+      }
+      x.globalAlpha = 1;
+    }
+  }
+  function dc() {
+    for (let i = 0; i < s.length; i++)
+      for (let j = i + 1; j < s.length; j++) {
+        const dx = s[i].dx - s[j].dx, dy = s[i].dy - s[j].dy, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < C.d) {
+          x.beginPath(); x.moveTo(s[i].dx, s[i].dy); x.lineTo(s[j].dx, s[j].dy);
+          x.strokeStyle = C.col.b; x.globalAlpha = (1 - d / C.d) * C.o; x.lineWidth = 0.5; x.stroke(); x.globalAlpha = 1;
+        }
+      }
+  }
+  function rz() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; if (s.length === 0) for (let i = 0; i < C.n; i++) s.push(new S()); }
+  let t = 0;
+  function an() {
+    if (!v) { a = requestAnimationFrame(an); return; }
+    x.clearRect(0, 0, w, h); t++;
+    s.forEach(s => { s.u(t); s.d(); });
+    dc();
+    a = requestAnimationFrame(an);
+  }
+  window.addEventListener('resize', rz);
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('visibilitychange', () => { v = !document.hidden; });
+  rz(); an();
+})();
+
+// Botón volver arriba
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => { b.classList.toggle('visible', window.scrollY > 400); });
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+});
 </script>
 </body>
 </html>
