@@ -1,386 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ataques Contra el Trono de Dios | El Ser Uno</title>
-<meta name="description" content="Análisis esotérico de las interferencias vibracionales dirigidas al Trono de Dios: razas estelares implicadas, infiltrados en la jerarquía celeste, consecuencias en el orden mundial y ataques energéticos derivados.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --celestial-blue: #5fa8d3;
-    --celestial-blue-light: #9fc9ff;
-    --stellar-white: #f4f7fb;
-    --stellar-white-soft: #eef6ff;
-    --deep-navy: #060a18;
-    --deep-navy-2: #0b1330;
-    --gold: #d4af6a;
-    --glass-bg: rgba(255, 255, 255, 0.04);
-    --glass-border: rgba(159, 201, 255, 0.18);
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: radial-gradient(ellipse at 20% 10%, #101c40 0%, var(--deep-navy) 55%, #030509 100%);
-    color: var(--stellar-white);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  #estrellas {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .contenedor {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 60px 24px 120px;
-  }
-
-  nav.volver {
-    display: block;
-    margin-bottom: 40px;
-    font-size: 16px;
-  }
-  nav.volver a {
-    color: var(--celestial-blue-light);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--celestial-blue);
-  }
-  nav.volver a:hover { color: var(--gold); }
-
-  header.portada {
-    text-align: center;
-    margin-bottom: 60px;
-  }
-
-  h1 {
-    font-family: 'Cinzel Decorative', serif;
-    font-weight: 700;
-    font-size: clamp(28px, 5vw, 46px);
-    background: linear-gradient(180deg, var(--gold) 0%, var(--stellar-white-soft) 60%, var(--celestial-blue-light) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin: 0 0 18px;
-    letter-spacing: 1px;
-  }
-
-  .subtitulo {
-    font-style: italic;
-    color: var(--celestial-blue-light);
-    font-size: 22px;
-    max-width: 620px;
-    margin: 0 auto;
-  }
-
-  .intro {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px);
-    border-radius: 18px;
-    padding: 28px 32px;
-    margin-bottom: 50px;
-  }
-
-  h2.seccion {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(22px, 3.4vw, 30px);
-    color: var(--gold);
-    margin: 70px 0 24px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  h2.seccion .numero {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: var(--celestial-blue-light);
-    font-size: 18px;
-    opacity: 0.8;
-  }
-
-  .card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px);
-    border-radius: 18px;
-    padding: 30px 34px;
-    margin-bottom: 24px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-  }
-
-  h3 {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 19px;
-    color: var(--celestial-blue-light);
-    margin: 0 0 12px;
-    font-weight: 400;
-  }
-
-  ul.lista-mistica {
-    list-style: none;
-    padding: 0;
-    margin: 16px 0 0;
-  }
-  ul.lista-mistica li {
-    position: relative;
-    padding-left: 26px;
-    margin-bottom: 14px;
-  }
-  ul.lista-mistica li::before {
-    content: "✦";
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-  }
-
-  .acordeon {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    margin-bottom: 14px;
-    overflow: hidden;
-  }
-  .acordeon-cabecera {
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: none;
-    color: var(--stellar-white);
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 17px;
-    padding: 20px 24px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .acordeon-cabecera:hover { color: var(--gold); }
-  .acordeon-icono {
-    color: var(--celestial-blue);
-    transition: transform 0.3s ease;
-    font-size: 20px;
-  }
-  .acordeon.activo .acordeon-icono { transform: rotate(45deg); color: var(--gold); }
-  .acordeon-cuerpo {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.4s ease;
-    padding: 0 24px;
-    color: var(--stellar-white-soft);
-  }
-  .acordeon.activo .acordeon-cuerpo {
-    max-height: 400px;
-    padding: 0 24px 22px;
-  }
-
-  .tabla-correspondencias {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 18px;
-  }
-  .tabla-correspondencias th, .tabla-correspondencias td {
-    padding: 12px 14px;
-    text-align: left;
-    border-bottom: 1px solid var(--glass-border);
-    font-size: 18px;
-  }
-  .tabla-correspondencias th {
-    color: var(--gold);
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 15px;
-    font-weight: 400;
-  }
-
-  .nota-final {
-    margin-top: 60px;
-    text-align: center;
-    font-style: italic;
-    color: var(--celestial-blue-light);
-    opacity: 0.85;
-  }
-
-  .enlaces-cruzados {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-  }
-  .enlaces-cruzados a {
-    color: var(--deep-navy);
-    background: var(--celestial-blue-light);
-    padding: 8px 16px;
-    border-radius: 20px;
-    text-decoration: none;
-    font-size: 15px;
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    transition: background 0.3s ease;
-  }
-  .enlaces-cruzados a:hover { background: var(--gold); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ataques Contra el Trono de Dios | El Ser Uno</title>
+  <meta name="description" content="Análisis esotérico de las interferencias vibracionales dirigidas al Trono de Dios: razas estelares implicadas, infiltrados en la jerarquía celeste, consecuencias en el orden mundial y ataques energéticos derivados.">
+  <meta property="og:title" content="Ataques Contra el Trono de Dios | El Ser Uno">
+  <meta property="og:url" content="https://universodeluz.github.io/elseruno/ataques_trono_de_dios.html">
+  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
+    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
+    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
+    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
+    .btn-volver:hover{color:var(--gold);}
+    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
+    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
+    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
+    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
+    .contenido h3{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.3rem;margin-top:2rem;margin-bottom:0.8rem;}
+    .contenido p{margin-bottom:1.5rem;text-align:justify;}
+    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
+    .contenido li{margin-bottom:0.5rem;}
+    .contenido strong{color:var(--gold-soft);font-weight:600;}
+    .contenido a{color:var(--gold);text-decoration:none;}
+    .contenido a:hover{text-decoration:underline;}
+    .contenido blockquote{border-left:3px solid var(--gold);background:rgba(10,14,39,0.6);padding:1.5rem;margin:2rem 0;border-radius:0 8px 8px 0;font-style:italic;color:var(--star-white);}
+    .intro{background:linear-gradient(160deg,rgba(44,27,77,0.3),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.25);border-radius:10px;padding:28px 30px;margin-bottom:2rem;}
+    .card{background:rgba(10,14,39,0.5);border:1px solid rgba(138,149,189,0.2);border-radius:8px;padding:22px 26px;margin-bottom:20px;}
+    .card h3{color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:1.3rem;margin:0 0 10px;}
+    .tabla{width:100%;border-collapse:collapse;margin:1.5rem 0;background:rgba(10,14,39,0.5);border-radius:8px;overflow:hidden;}
+    .tabla th{background:var(--nebula-violet);color:var(--gold-soft);padding:1rem;text-align:left;font-family:'Cinzel Decorative',serif;font-size:0.95rem;}
+    .tabla td{padding:1rem;border-bottom:1px solid rgba(138,149,189,0.15);font-size:0.95rem;}
+    .tabla tr:last-child td{border-bottom:none;}
+    .tabla tr:hover td{background:rgba(212,175,55,0.05);}
+    .acordeon{background:rgba(10,14,39,0.5);border:1px solid rgba(138,149,189,0.2);border-radius:8px;margin-bottom:14px;overflow:hidden;}
+    .acordeon-cabecera{width:100%;text-align:left;background:transparent;border:none;color:var(--texto);font-family:'Cinzel Decorative',serif;font-size:1.1rem;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color 0.3s ease;}
+    .acordeon-cabecera:hover{color:var(--gold);}
+    .acordeon-icono{color:var(--gold-soft);transition:transform 0.3s ease;font-size:1.5rem;}
+    .acordeon.activo .acordeon-icono{transform:rotate(45deg);}
+    .acordeon-cuerpo{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding:0 24px;color:var(--texto-dim);}
+    .acordeon.activo .acordeon-cuerpo{max-height:400px;padding:0 24px 22px;}
+    .enlaces{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.5rem;}
+    .enlaces a{color:var(--gold-soft);text-decoration:none;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);padding:10px 16px;border-radius:10px;font-size:0.95em;transition:background 0.3s ease,border-color 0.3s ease;}
+    .enlaces a:hover{background:rgba(212,175,55,0.2);border-color:var(--gold);}
+    .nota-final{margin-top:3rem;text-align:center;font-style:italic;color:var(--texto-dim);opacity:0.85;}
+    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
+    #back-to-top.visible{opacity:1;pointer-events:all;}
+    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
+    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
+    @media (max-width:600px){.articulo-titulo{font-size:2rem;}.tabla{font-size:0.85rem;}.tabla th,.tabla td{padding:0.6rem;}}
+  </style>
 </head>
 <body>
-
-<canvas id="estrellas"></canvas>
-
-<div class="contenedor">
-
-  <nav class="volver">
-    <a href="index.html">&larr; Volver al índice de El Ser Uno</a>
+  <canvas id="cosmos"></canvas>
+  <div class="planeta"></div>
+  <nav class="nav-superior">
+    <a href="index.html" class="btn-volver">← Volver a la Biblioteca</a>
   </nav>
+  <main>
+    <h1 class="articulo-titulo">Ataques Contra el Trono de Dios</h1>
+    <p class="articulo-subtitulo">Interferencias vibracionales sobre la sede más elevada de la jerarquía espiritual de Gaia, las razas estelares implicadas y su proyección en el orden mundial</p>
+    <article class="contenido">
 
-  <header class="portada">
-    <h1>Ataques Contra el Trono de Dios</h1>
-    <p class="subtitulo">Interferencias vibracionales sobre la sede más elevada de la jerarquía espiritual de Gaia, las razas estelares implicadas y su proyección en el orden mundial</p>
-  </header>
+      <div class="intro">
+        <p>El <strong>Trono de Dios</strong>, dentro de la cosmovisión de El Ser Uno, no representa un lugar físico ni una figura antropomórfica, sino el punto de mayor anclaje vibracional del sistema de gobierno espiritual planetario: la sede desde donde el <strong>Logos Planetario</strong> y la proyección directa de <strong>Eloín</strong> sostienen el orden legítimo de Gaia. Un ataque contra este punto no busca destruirlo — algo vibracionalmente imposible desde niveles inferiores — sino distorsionar su señal, infiltrar su estructura y sustituir, aunque sea parcialmente, la autoridad legítima por una autoridad impostora.</p>
+      </div>
 
-  <div class="intro">
-    <p>El <strong>Trono de Dios</strong>, dentro de la cosmovisión de El Ser Uno, no representa un lugar físico ni una figura antropomórfica, sino el punto de mayor anclaje vibracional del sistema de gobierno espiritual planetario: la sede desde donde el <strong>Logos Planetario</strong> y la proyección directa de <strong>Eloín</strong> sostienen el orden legítimo de Gaia. Un ataque contra este punto no busca destruirlo — algo vibracionalmente imposible desde niveles inferiores — sino distorsionar su señal, infiltrar su estructura y sustituir, aunque sea parcialmente, la autoridad legítima por una autoridad impostora.</p>
-  </div>
+      <h2>I. Naturaleza del Trono</h2>
+      <div class="card">
+        <p>El Trono opera como un punto de convergencia entre la Fuente y la jerarquía descendente de custodios encarnados y no encarnados. No es "atacable" en su esencia, pero sí en su <strong>expresión intermedia</strong>: las funciones, canales y asientos delegados que traducen su frecuencia hacia los planos inferiores. Es en esos puntos intermedios donde toda interferencia se vuelve posible.</p>
+      </div>
 
-  <h2 class="seccion"><span class="numero">I.</span> Naturaleza del Trono</h2>
-  <div class="card">
-    <p>El Trono opera como un punto de convergencia entre la Fuente y la jerarquía descendente de custodios encarnados y no encarnados. No es "atacable" en su esencia, pero sí en su <strong>expresión intermedia</strong>: las funciones, canales y asientos delegados que traducen su frecuencia hacia los planos inferiores. Es en esos puntos intermedios donde toda interferencia se vuelve posible.</p>
-  </div>
+      <h2>II. Razas Estelares Implicadas</h2>
+      <div class="card">
+        <h3>Facciones interferentes</h3>
+        <p>Las facciones de mayor jerarquía oscura (afines a los niveles D-7 a D-9 ya catalogados) no actúan directamente, sino a través de intermediarios con capacidad vibracional suficiente para acercarse a frecuencias tan elevadas sin ser detectados de inmediato.</p>
+      </div>
+      <div class="card">
+        <h3>Custodios y defensores</h3>
+        <p>Los <strong>Ayaplianos</strong> y la corriente del <strong>Rayo Crístico</strong> sostienen el contrapeso vibracional, actuando como sistema inmunológico espiritual que identifica y expulsa las suplantaciones antes de que se consoliden.</p>
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Función</th>
+              <th>Raza / Corriente</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Interferencia</td>
+              <td>Facción disidente afín a D-7/D-9</td>
+              <td>Intento de suplantación vibracional</td>
+            </tr>
+            <tr>
+              <td>Custodia</td>
+              <td>Ayaplianos</td>
+              <td>Sostén y discernimiento del canal</td>
+            </tr>
+            <tr>
+              <td>Restauración</td>
+              <td>Rayo Crístico</td>
+              <td>Purificación de la señal original</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <h2 class="seccion"><span class="numero">II.</span> Razas Estelares Implicadas</h2>
-  <div class="card">
-    <h3>Facciones interferentes</h3>
-    <p>Las facciones de mayor jerarquía oscura (afines a los niveles D-7 a D-9 ya catalogados) no actúan directamente, sino a través de intermediarios con capacidad vibracional suficiente para acercarse a frecuencias tan elevadas sin ser detectados de inmediato.</p>
-  </div>
-  <div class="card">
-    <h3>Custodios y defensores</h3>
-    <p>Los <strong>Ayaplianos</strong> y la corriente del <strong>Rayo Crístico</strong> sostienen el contrapeso vibracional, actuando como sistema inmunológico espiritual que identifica y expulsa las suplantaciones antes de que se consoliden.</p>
-    <table class="tabla-correspondencias">
-      <tr><th>Función</th><th>Raza / Corriente</th><th>Rol</th></tr>
-      <tr><td>Interferencia</td><td>Facción disidente afín a D-7/D-9</td><td>Intento de suplantación vibracional</td></tr>
-      <tr><td>Custodia</td><td>Ayaplianos</td><td>Sostén y discernimiento del canal</td></tr>
-      <tr><td>Restauración</td><td>Rayo Crístico</td><td>Purificación de la señal original</td></tr>
-    </table>
-  </div>
+      <h2>III. Infiltrados en el Trono</h2>
+      <p style="color: var(--texto-dim); margin-bottom: 24px;">A diferencia de una infiltración hacia el plano físico, aquí la usurpación ocurre dentro de la propia estructura celeste, en sus asientos y canales delegados.</p>
 
-  <h2 class="seccion"><span class="numero">III.</span> Infiltrados en el Trono</h2>
-  <p style="color: var(--stellar-white-soft); margin-bottom: 24px;">A diferencia de una infiltración hacia el plano físico, aquí la usurpación ocurre dentro de la propia estructura celeste, en sus asientos y canales delegados.</p>
+      <div class="acordeon">
+        <button class="acordeon-cabecera" onclick="alternarAcordeon(this)">
+          Suplantación vibracional
+          <span class="acordeon-icono">+</span>
+        </button>
+        <div class="acordeon-cuerpo">
+          <p>La entidad infiltrada emite una frecuencia que imita la firma energética del Logos Planetario o de Eloín, lo suficientemente cercana como para pasar desapercibida salvo ante un discernimiento muy fino y sostenido.</p>
+        </div>
+      </div>
 
-  <div class="acordeon">
-    <button class="acordeon-cabecera" onclick="alternarAcordeon(this)">
-      Suplantación vibracional
-      <span class="acordeon-icono">+</span>
-    </button>
-    <div class="acordeon-cuerpo">
-      <p>La entidad infiltrada emite una frecuencia que imita la firma energética del Logos Planetario o de Eloín, lo suficientemente cercana como para pasar desapercibida salvo ante un discernimiento muy fino y sostenido.</p>
-    </div>
-  </div>
+      <div class="acordeon">
+        <button class="acordeon-cabecera" onclick="alternarAcordeon(this)">
+          Ocupación de asiento o función
+          <span class="acordeon-icono">+</span>
+        </button>
+        <div class="acordeon-cuerpo">
+          <p>No se reemplaza el Trono completo, sino que se ocupa una de sus funciones o "asientos" delegados, desde donde se emiten directivas distorsionadas que descienden por la jerarquía como si fueran legítimas.</p>
+        </div>
+      </div>
 
-  <div class="acordeon">
-    <button class="acordeon-cabecera" onclick="alternarAcordeon(this)">
-      Ocupación de asiento o función
-      <span class="acordeon-icono">+</span>
-    </button>
-    <div class="acordeon-cuerpo">
-      <p>No se reemplaza el Trono completo, sino que se ocupa una de sus funciones o "asientos" delegados, desde donde se emiten directivas distorsionadas que descienden por la jerarquía como si fueran legítimas.</p>
-    </div>
-  </div>
+      <div class="acordeon">
+        <button class="acordeon-cabecera" onclick="alternarAcordeon(this)">
+          Corrupción del canal de transmisión
+          <span class="acordeon-icono">+</span>
+        </button>
+        <div class="acordeon-cuerpo">
+          <p>El infiltrado no ocupa el Trono mismo, sino el canal que lo conecta con los planos inferiores, alterando el mensaje en el trayecto sin necesidad de tocar la fuente original.</p>
+        </div>
+      </div>
 
-  <div class="acordeon">
-    <button class="acordeon-cabecera" onclick="alternarAcordeon(this)">
-      Corrupción del canal de transmisión
-      <span class="acordeon-icono">+</span>
-    </button>
-    <div class="acordeon-cuerpo">
-      <p>El infiltrado no ocupa el Trono mismo, sino el canal que lo conecta con los planos inferiores, alterando el mensaje en el trayecto sin necesidad de tocar la fuente original.</p>
-    </div>
-  </div>
+      <h2>IV. Consecuencias en el Orden Mundial</h2>
+      <div class="card">
+        <p>Lo que se observa como distorsión en las instituciones humanas, en la arquitectura encubierta de poder o en la manipulación de líneas telúricas y portales, no es un ataque paralelo, sino el <strong>efecto visible</strong> de un Trono cuyo canal ya se encuentra parcialmente infiltrado. El plano físico refleja, con retraso, lo que ocurre primero en el plano causal.</p>
+      </div>
 
-  <h2 class="seccion"><span class="numero">IV.</span> Consecuencias en el Orden Mundial</h2>
-  <div class="card">
-    <p>Lo que se observa como distorsión en las instituciones humanas, en la arquitectura encubierta de poder o en la manipulación de líneas telúricas y portales, no es un ataque paralelo, sino el <strong>efecto visible</strong> de un Trono cuyo canal ya se encuentra parcialmente infiltrado. El plano físico refleja, con retraso, lo que ocurre primero en el plano causal.</p>
-  </div>
+      <h2>V. Ataques Energéticos Derivados</h2>
+      <div class="card">
+        <h3>Corona y capa causal</h3>
+        <p>A nivel individual, este tipo de interferencia se manifiesta como un ataque "desde arriba", dirigido principalmente al <strong>chakra corona (séptimo centro)</strong> y a la <strong>capa áurica causal/espiritual</strong>, buscando desconectar al ser de su propia autoridad interior y de su vínculo directo con la Fuente.</p>
+        <ul>
+          <li>Sensación de desconexión súbita con la propia guía interior</li>
+          <li>Dudas persistentes sobre la legitimidad de la propia percepción espiritual</li>
+          <li>Necesidad de validación externa constante en temas de discernimiento</li>
+        </ul>
+      </div>
 
-  <h2 class="seccion"><span class="numero">V.</span> Ataques Energéticos Derivados</h2>
-  <div class="card">
-    <h3>Corona y capa causal</h3>
-    <p>A nivel individual, este tipo de interferencia se manifiesta como un ataque "desde arriba", dirigido principalmente al <strong>chakra corona (séptimo centro)</strong> y a la <strong>capa áurica causal/espiritual</strong>, buscando desconectar al ser de su propia autoridad interior y de su vínculo directo con la Fuente.</p>
-    <ul class="lista-mistica">
-      <li>Sensación de desconexión súbita con la propia guía interior</li>
-      <li>Dudas persistentes sobre la legitimidad de la propia percepción espiritual</li>
-      <li>Necesidad de validación externa constante en temas de discernimiento</li>
-    </ul>
-  </div>
+      <h2>Temas Relacionados</h2>
+      <div class="enlaces">
+        <a href="jerarquia_seres_oscuridad.html">Jerarquía de Seres de Oscuridad</a>
+        <a href="jerarquia_seres_luz.html">Jerarquía de Seres de Luz</a>
+        <a href="tipos_ataques_energeticos.html">Catálogo de Ataques Energéticos</a>
+      </div>
 
-  <div class="enlaces-cruzados">
-    <a href="jerarquia_seres_oscuridad.html">Jerarquía de Seres de Oscuridad</a>
-    <a href="jerarquia_seres_luz.html">Jerarquía de Seres de Luz</a>
-    <a href="tipos_ataques_energeticos.html">Catálogo de Ataques Energéticos</a>
-  </div>
+      <p class="nota-final">El discernimiento sostenido es la única defensa real ante toda suplantación: ningún impostor puede sostener indefinidamente una frecuencia que no le pertenece.</p>
 
-  <p class="nota-final">El discernimiento sostenido es la única defensa real ante toda suplantación: ningún impostor puede sostener indefinidamente una frecuencia que no le pertenece.</p>
-
-</div>
-
-<script>
-function alternarAcordeon(boton) {
-  const acordeon = boton.parentElement;
-  const yaActivo = acordeon.classList.contains('activo');
-  document.querySelectorAll('.acordeon').forEach(a => a.classList.remove('activo'));
-  if (!yaActivo) acordeon.classList.add('activo');
-}
-
-// Campo de estrellas animado
-const canvas = document.getElementById('estrellas');
-const ctx = canvas.getContext('2d');
-let estrellas = [];
-
-function ajustarCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', ajustarCanvas);
-ajustarCanvas();
-
-function crearEstrellas() {
-  estrellas = [];
-  const cantidad = Math.floor((canvas.width * canvas.height) / 9000);
-  for (let i = 0; i < cantidad; i++) {
-    estrellas.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      radio: Math.random() * 1.3 + 0.2,
-      alpha: Math.random(),
-      velocidad: Math.random() * 0.015 + 0.003
-    });
-  }
-}
-crearEstrellas();
-window.addEventListener('resize', crearEstrellas);
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  estrellas.forEach(e => {
-    e.alpha += e.velocidad;
-    if (e.alpha > 1 || e.alpha < 0) e.velocidad *= -1;
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, e.radio, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(244, 247, 251, ${Math.abs(e.alpha)})`;
-    ctx.fill();
-  });
-  requestAnimationFrame(animar);
-}
-animar();
-</script>
-
+    </article>
+  </main>
+  <button id="back-to-top" title="Volver arriba">↑</button>
+  <footer>
+    <p>El Ser Uno · Ataques Contra el Trono de Dios</p>
+    <p>© 2026 · Todos los derechos reservados</p>
+  </footer>
+  <script>
+    function alternarAcordeon(boton) {
+      const acordeon = boton.parentElement;
+      const yaActivo = acordeon.classList.contains('activo');
+      document.querySelectorAll('.acordeon').forEach(a => a.classList.remove('activo'));
+      if (!yaActivo) acordeon.classList.add('activo');
+    }
+    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
+    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
+  </script>
 </body>
 </html>
