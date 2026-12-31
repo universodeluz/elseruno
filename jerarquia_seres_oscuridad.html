@@ -1,93 +1,974 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jerarquía de Seres de Oscuridad | El Ser Uno</title>
-  <meta name="description" content="Explorador completo D-1 a D-8/9 con tablas de diagnóstico radiestésico.">
-  <meta property="og:title" content="Jerarquía de Seres de Oscuridad | El Ser Uno">
-  <meta property="og:url" content="https://universodeluz.github.io/elseruno/jerarquia_seres_oscuridad.html">
-  <meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root{--void:#030417;--void-2:#0a0e27;--nebula-violet:#2c1b4d;--gold:#d4af37;--gold-soft:#f2dfa0;--star-white:#eef3ff;--texto:#cbd6ee;--texto-dim:#8a95bd;}
-    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
-    body{background:radial-gradient(ellipse 900px 600px at 82% 8%,rgba(44,27,77,0.55) 0%,transparent 60%),radial-gradient(ellipse 700px 500px at 10% 85%,rgba(22,33,58,0.6) 0%,transparent 65%),radial-gradient(ellipse at top,var(--void-2) 0%,var(--void) 55%,#000 100%);color:var(--texto);font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;min-height:100vh;overflow-x:hidden;}
-    #cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block;}
-    .planeta{position:fixed;top:-120px;right:-110px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7c8fc9 0%,#3d4a7a 28%,#1c2344 55%,#0a0d1f 78%,transparent 100%);box-shadow:inset -40px -30px 90px rgba(0,0,0,0.65),0 0 90px rgba(159,201,255,0.12);opacity:0.85;}
-    .nav-superior{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
-    .btn-volver{display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;color:var(--gold-soft);font-family:'Cinzel Decorative',serif;font-size:1rem;}
-    .btn-volver:hover{color:var(--gold);}
-    main{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 1.5rem 4rem 1.5rem;}
-    .articulo-titulo{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:2.5rem;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(212,175,55,0.3);}
-    .articulo-subtitulo{text-align:center;color:var(--texto-dim);font-style:italic;font-size:1.2rem;margin-bottom:3rem;}
-    .contenido h2{font-family:'Cinzel Decorative',serif;color:var(--gold-soft);font-size:1.6rem;margin-top:2.5rem;margin-bottom:1rem;border-bottom:1px solid var(--nebula-violet);padding-bottom:0.5rem;}
-    .contenido p{margin-bottom:1.5rem;text-align:justify;}
-    .contenido ul{margin-bottom:1.5rem;padding-left:1.5rem;}
-    .contenido li{margin-bottom:0.5rem;}
-    .contenido strong{color:var(--gold-soft);font-weight:600;}
-    .contenido a{color:var(--gold);text-decoration:none;}
-    .contenido a:hover{text-decoration:underline;}
-    .nivel{background:rgba(10,14,39,0.5);border:1px solid var(--nebula-violet);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:1.5rem;margin:1.5rem 0;}
-    .nivel h3{color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:1.3rem;margin-bottom:0.8rem;}
-    .tabla{width:100%;border-collapse:collapse;margin:2rem 0;background:rgba(10,14,39,0.5);border-radius:8px;overflow:hidden;}
-    .tabla th{background:var(--nebula-violet);color:var(--gold-soft);padding:1rem;text-align:left;font-family:'Cinzel Decorative',serif;font-size:0.95rem;}
-    .tabla td{padding:1rem;border-bottom:1px solid rgba(138,149,189,0.15);font-size:0.95rem;}
-    .tabla tr:last-child td{border-bottom:none;}
-    .tabla tr:hover td{background:rgba(212,175,55,0.05);}
-    #back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--gold);color:var(--void);border:none;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.3s ease;box-shadow:0 4px 15px rgba(212,175,55,0.4);font-weight:bold;}
-    #back-to-top.visible{opacity:1;pointer-events:all;}
-    footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem;color:var(--texto-dim);font-size:0.9rem;border-top:1px solid var(--nebula-violet);margin-top:2rem;}
-    @media (prefers-reduced-motion:reduce){#cosmos{display:none;}}
-    @media (max-width:600px){.articulo-titulo{font-size:2rem;}.tabla{font-size:0.85rem;}.tabla th,.tabla td{padding:0.6rem;}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerarquía de Seres de Oscuridad · El Ser Uno</title>
+<meta name="description" content="Clasificación completa de los ocho niveles de densidad oscura, desde el residuo etérico sin consciencia hasta el Arconte Superior de alcance cósmico.">
+<meta property="og:title" content="Jerarquía de Seres de Oscuridad · El Ser Uno">
+<meta property="og:url" content="https://universodeluz.github.io/elseruno/jerarquia_seres_oscuridad.html">
+<meta property="og:image" content="https://universodeluz.github.io/elseruno/preview.jpg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Space+Mono&display=swap');
+
+:root {
+  --bg:      #05050d;
+  --s1:      #09091a;
+  --s2:      #0d0d22;
+  --border:  #181830;
+  --border2: #252548;
+  --txt:     #ddd5c8;
+  --muted:   #6868a0;
+  --muted2:  #9898c0;
+  --gold:    #d4af37;
+  --gold-soft:#f2dfa0;
+  --red:     #c04040;
+  --red-pale:#e08080;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+#cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero-aurora {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 30%, rgba(192,64,64,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(212,175,55,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(104,104,160,.04) 0%, transparent 70%);
+}
+.hero-orb {
+  position: relative;
+  width: 120px; height: 120px;
+  margin: 0 auto 2.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(192,64,64,.3);
+  background: radial-gradient(circle at 35% 35%, rgba(192,64,64,.1) 0%, transparent 60%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  box-shadow: 0 0 40px rgba(192,64,64,.1);
+}
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: .2em;
+  color: var(--txt);
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+.hero-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+.hero-intro {
+  max-width: 620px;
+  font-style: italic;
+  color: var(--muted2);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 3rem;
+}
+.nav-dots {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+.nav-dot-btn {
+  display: flex; align-items: center; gap: .5rem;
+  background: none; border: 1px solid var(--border2);
+  border-radius: 2px; padding: .55rem 1rem;
+  color: var(--muted); font-family: 'Cinzel', serif;
+  font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer; transition: all .2s; text-decoration: none;
+}
+.nav-dot-btn:hover { color: var(--txt); border-color: var(--gold); }
+
+/* ── STICKY NAV ── */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,5,13,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto;
+}
+.snav-btn {
+  font-family: 'Cinzel', serif; font-size: .62rem;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding: .85rem 1.3rem; background: none; border: none;
+  color: var(--muted); cursor: pointer; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: all .18s;
+  margin-bottom: -1px; display: flex; align-items: center; gap: .4rem;
+}
+.snav-btn:hover { color: var(--txt); }
+.snav-btn.on { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── NIVEL SECTION ── */
+.nivel-section {
+  max-width: 900px; margin: 0 auto;
+  padding: 5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.nh {
+  display: flex; align-items: flex-start; gap: 2rem;
+  margin-bottom: 3rem;
+}
+.nh-orb {
+  flex-shrink: 0;
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 1px solid var(--border2); display: flex; align-items: center;
+  justify-content: center; font-size: 2rem;
+  background: var(--s1);
+}
+.nh-meta { flex: 1; }
+.nh-codigo {
+  font-family: 'Space Mono', monospace; font-size: .62rem;
+  letter-spacing: .2em; color: var(--muted); display: block; margin-bottom: .3rem;
+}
+.nh-nombre {
+  font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 400; margin-bottom: .4rem; line-height: 1.2;
+  color: var(--txt);
+}
+.nh-tagline {
+  font-style: italic; color: var(--muted2); font-size: 1rem;
+  margin-bottom: .8rem;
+}
+.nh-datos {
+  display: flex; gap: .6rem; flex-wrap: wrap;
+}
+.nh-dato {
+  font-family: 'Space Mono', monospace; font-size: .6rem;
+  padding: .2rem .55rem; border-radius: 10px;
+  border: 1px solid var(--border2); color: var(--muted);
+}
+
+/* Tabs */
+.ctabs { display: flex; gap: .3rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.ctab {
+  font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .12em;
+  text-transform: uppercase; padding: .45rem .9rem;
+  background: none; border: 1px solid var(--border); border-radius: 2px;
+  color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.ctab:hover { border-color: var(--border2); color: var(--txt); }
+.ctab.on { color: var(--gold); border-color: var(--gold); background: rgba(212,175,55,.03); }
+.cpanel { display: none; }
+.cpanel.on { display: block; }
+
+/* Content Blocks */
+.blq {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: 2px; padding: 1.4rem 1.6rem; margin-bottom: 1rem;
+}
+.blq-t {
+  font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: .9rem;
+}
+.blq p { font-size: 1rem; color: var(--muted2); line-height: 1.75; margin-bottom: .8rem; }
+.blq p:last-child { margin-bottom: 0; }
+.blq strong { color: var(--txt); font-weight: 600; }
+.blq em { color: var(--muted2); }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .8rem; }
+.tbl th {
+  font-family: 'Cinzel', serif; font-size: .58rem; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--muted); padding: .6rem .8rem;
+  border-bottom: 1px solid var(--border2); text-align: left;
+}
+.tbl td { padding: .6rem .8rem; border-bottom: 1px solid var(--border); color: var(--muted2); }
+.tbl tr:last-child td { border-bottom: none; }
+
+/* Lists */
+.lista-simple { list-style: none; }
+.lista-simple li {
+  padding: .5rem 0; border-bottom: 1px solid var(--border);
+  font-size: .95rem; color: var(--muted2); line-height: 1.55;
+  padding-left: 1rem; position: relative;
+}
+.lista-simple li::before { content: '·'; position: absolute; left: 0; color: var(--muted); }
+.lista-simple li:last-child { border-bottom: none; }
+
+/* Protocol Steps */
+.proto-lista { display: flex; flex-direction: column; gap: .5rem; }
+.proto-item {
+  display: flex; gap: 1rem; padding: .8rem 1rem;
+  background: var(--s2); border: 1px solid var(--border); border-radius: 2px;
+  align-items: flex-start;
+}
+.proto-num {
+  font-family: 'Space Mono', monospace; font-size: .62rem;
+  color: var(--gold); min-width: 30px; padding-top: .1rem;
+}
+.proto-desc { font-size: .9rem; color: var(--muted2); line-height: 1.55; }
+
+/* Grid 2 */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+
+/* Alert Box */
+.alerta {
+  background: rgba(192,64,64,.08);
+  border: 1px solid rgba(192,64,64,.3);
+  border-radius: 2px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  font-size: .9rem;
+  color: var(--red-pale);
+  font-style: italic;
+}
+
+/* ── FINAL QUOTE ── */
+.principio-final {
+  max-width: 900px; margin: 0 auto; padding: 5rem 2rem;
+  position: relative; z-index: 1;
+}
+.principio-final blockquote {
+  background: var(--s1); border: 1px solid var(--border2);
+  border-radius: 2px; padding: 2.5rem 2rem; text-align: center;
+  font-size: 1.15rem; font-style: italic; color: var(--txt);
+  line-height: 1.8; margin-bottom: .5rem;
+}
+.principio-final cite {
+  display: block; text-align: center;
+  font-family: 'Space Mono', monospace; font-size: .6rem;
+  letter-spacing: .15em; color: var(--muted); margin-top: 1rem;
+}
+
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+  font-weight: bold;
+}
+#back-to-top.visible { opacity: 1; pointer-events: all; }
+#back-to-top:hover { transform: scale(1.1); }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: rgba(221,213,200,0.5);
+  font-size: 0.85em;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+}
+
+@media(max-width:640px){
+  .nh { flex-direction: column; gap: 1rem; }
+  .nh-orb { width: 60px; height: 60px; font-size: 1.5rem; }
+  .g2 { grid-template-columns: 1fr; }
+  .nav-dots { gap: .5rem; }
+}
+</style>
 </head>
 <body>
-  <canvas id="cosmos"></canvas>
-  <div class="planeta"></div>
-  <nav class="nav-superior"><a href="index.html" class="btn-volver">← Volver a la Biblioteca</a></nav>
-  <main>
-    <h1 class="articulo-titulo">Jerarquía de Seres de Oscuridad</h1>
-    <p class="articulo-subtitulo">Explorador completo D-1 a D-8/9 con tablas de diagnóstico radiestésico</p>
-    <article class="contenido">
-      <p>La <strong>Jerarquía de Seres de Oscuridad</strong> es la estructura organizada de entidades de polaridad involutiva que operan contra el proceso ascensional de Gaia y los Seres de Luz encarnados. Se clasifica en nueve niveles dimensionales, desde D-1 (más densa) hasta D-8/9 (más sutil y poderosa).</p>
 
-      <h2>Estructura Dimensional</h2>
-      <div class="nivel"><h3>D-1 a D-3: Densidad Terrenal</h3><p>Entidades vinculadas a la materia densa: larvas astrales, apegos terrenales, parásitos emocionales básicos. Operan en el cuerpo físico y etérico. Su acción genera fatiga, alergias y dolencias sin causa médica.</p></div>
-      <div class="nivel"><h3>D-4 a D-5: Manipulación Sutil</h3><p>Parásitos emocionales avanzados, manipuladores sutiles, entidades que operan a través de vínculos corrompidos. Atacan el cuerpo emocional y mental. Generan tristeza súbita, ansiedad, pensamientos intrusivos.</p></div>
-      <div class="nivel"><h3>D-6 a D-7: Comandos Estelares</h3><p>Comandos estelares de oscuridad, razas involutivas con tecnología de intervención dimensional. Operan ataques coordinados contra Seres de Luz en misión. Su acción es sostenida y estratégica.</p></div>
-      <div class="nivel"><h3>D-8 a D-9: Jerarquía Avanzada</h3><p>Antarianos y Anunnaki. La cúspide de la jerarquía oscura. Operan ataques atemporales, suplantación de esencia y ataques contra el Trono de Dios. Su poder de interferencia es crítico.</p></div>
+<canvas id="cosmos"></canvas>
 
-      <h2>Tabla de Diagnóstico</h2>
-      <table class="tabla">
-        <thead><tr><th>Nivel</th><th>Tipo de ejecutor</th><th>Intensidad</th></tr></thead>
-        <tbody>
-          <tr><td><strong>D-1 a D-3</strong></td><td>Entidades densas, larvas astrales</td><td>Baja-Media</td></tr>
-          <tr><td><strong>D-4 a D-5</strong></td><td>Parásitos emocionales, manipuladores</td><td>Media</td></tr>
-          <tr><td><strong>D-6 a D-7</strong></td><td>Comandos estelares, razas involutivas</td><td>Alta</td></tr>
-          <tr><td><strong>D-8 a D-9</strong></td><td>Antarianos, Anunnaki</td><td>Crítica</td></tr>
-        </tbody>
-      </table>
+<section class="hero">
+  <div class="hero-aurora"></div>
+  <div class="hero-orb">◉</div>
+  <h1>Jerarquía de Seres de Oscuridad</h1>
+  <p class="hero-sub">El Ser Uno · Radiestesia de Chaumery-Bélizal · Cuerpos Sutiles</p>
+  <p class="hero-intro">Clasificación completa de los ocho niveles de densidad oscura, desde el residuo etérico sin consciencia hasta el Arconte Superior de alcance cósmico. Cada nivel incluye su naturaleza, vibración radiestésica, efecto en los cuerpos sutiles y protocolo de extracción correspondiente.</p>
+  <div class="nav-dots">
+    <a class="nav-dot-btn" href="jerarquia_seres_luz.html">Jerarquía de Seres de Luz</a>
+    <a class="nav-dot-btn" href="dones_seres_luz_encarnados.html">Dones de los Seres de Luz</a>
+    <a class="nav-dot-btn" href="index.html">Volver al Portal</a>
+  </div>
+</section>
 
-      <h2>Diagnóstico Radiestésico</h2>
-      <p>Para identificar el nivel de oscuridad que opera se utiliza la <a href="tabla_radiestesica_seres_oscuridad.html">Tabla Radiestésica</a> con el péndulo. Se mide el nivel Bovis en cada cuerpo sutil:</p>
-      <ul>
-        <li><strong>Por debajo de 4.000 Bovis:</strong> interferencia activa.</li>
-        <li><strong>Por debajo de 2.000 Bovis:</strong> ataque crítico, requiere protocolo inmediato.</li>
-        <li><strong>Por encima de 6.000 Bovis:</strong> campo limpio, sin interferencia.</li>
+<nav class="sticky-nav">
+  <button class="snav-btn on" onclick="scrollTo('d1',this)">D-1</button>
+  <button class="snav-btn" onclick="scrollTo('d2',this)">D-2</button>
+  <button class="snav-btn" onclick="scrollTo('d3',this)">D-3</button>
+  <button class="snav-btn" onclick="scrollTo('d4',this)">D-4</button>
+  <button class="snav-btn" onclick="scrollTo('d5',this)">D-5</button>
+  <button class="snav-btn" onclick="scrollTo('d6',this)">D-6</button>
+  <button class="snav-btn" onclick="scrollTo('d7',this)">D-7</button>
+  <button class="snav-btn" onclick="scrollTo('d89',this)">D-8/9</button>
+</nav>
+
+<!-- D-1 -->
+<section class="nivel-section" id="d1">
+  <div class="nh">
+    <div class="nh-orb">🌫</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-1</span>
+      <h2 class="nh-nombre">Residuo / Sombra Etérica</h2>
+      <p class="nh-tagline">Sin consciencia. El eco que queda cuando el fuego se apagó.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -100 a -800</span>
+        <span class="nh-dato">Peligrosidad: P-1</span>
+        <span class="nh-dato">Origen: Restos de cuerpo astral</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d1','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d1','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d1','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d1','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d1-naturaleza">
+    <div class="blq">
+      <p>No es un ser. Es un fragmento energético sin consciencia, el equivalente a una huella que permanece después de que un cuerpo astral se desintegra. Como la ceniza que queda del fuego — el fuego ya no existe, pero la ceniza permanece en el lugar.</p>
+      <p>Se genera a partir de cuerpos astrales de personas fallecidas que no lograron desintegrarse completamente, de emociones muy densas cristalizadas en un espacio durante años, o como residuo de rituales sin cierre energético.</p>
+      <p>No tiene propósito ni dirección. Simplemente contamina por proximidad vibracional, como el humo que impregna una habitación sin intención de hacerlo.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d1-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Sensación de pesadez, frío inexplicable en zonas del cuerpo, fatiga sin causa orgánica.</li>
+        <li><strong>Cuerpo Etérico:</strong> Reducción leve de la vitalidad. El etérico puede absorber el residuo si hay baja vibración sostenida.</li>
+        <li><strong>Cuerpo Astral:</strong> Tristeza difusa sin causa identificable. Sensación de melancolía al entrar a ciertos espacios.</li>
+        <li><strong>Cuerpo Mental:</strong> No afecta directamente. En personas muy sensibles puede generar distracciones o imágenes fugaces.</li>
+        <li><strong>Cuerpo Causal:</strong> Sin efecto.</li>
       </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d1-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Negro (radiestésico):</strong> Vibración característica del residuo etérico. Zona de mayor densidad sin inteligencia. Corresponde al espectro invisible inferior de Chaumery-Bélizal.</li>
+        <li><strong>Infrarrojo:</strong> Zona de transición. Residuos más recientes pueden oscilar aquí antes de descender al negro.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">El residuo etérico es detectable con el Detector IV-UV de Chaumery-Bélizal. El péndulo responde con giro débil antihorario en la zona del negro radiestésico.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d1-protocolo">
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Invocar Llama Violeta de Saint Germain durante 3 minutos sobre el espacio o cuerpo afectado.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Barrer el espacio o cuerpo etérico con intención de dispersión, usando la mano o una varita de cuarzo.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Elevar el Bovis del espacio con incienso de copal, mirra o sándalo.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Sellar con Luz Dorada visualizada en esfera alrededor del ser o espacio. No requiere invocación de autoridad superior.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Verificar Bovis del espacio a las 24 horas. Si no ha subido, hay un nivel más profundo presente.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <h2>Relación con la Jerarquía de Luz</h2>
-      <p>Cada nivel de la jerarquía de oscuridad tiene su contraparte en la <a href="jerarquia_seres_luz.html">Jerarquía de Seres de Luz</a>. El discernimiento permite identificar cuál está operando y activar el protocolo defensivo correspondiente.</p>
-    </article>
-  </main>
-  <button id="back-to-top" title="Volver arriba">↑</button>
-  <footer><p>El Ser Uno · Biblioteca de Conocimiento Esotérico</p><p>© 2026 · Todos los derechos reservados</p></footer>
-  <script>
-    (function(){const c=document.getElementById('cosmos');if(!c)return;const x=c.getContext('2d');if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){c.style.display='none';return;}let w,h,s=[],a,mx=0,my=0,v=true;const C={n:180,d:120,o:0.15,p:0.02,col:{a:'#eef3ff',b:'#d4af37',c:'#f2dfa0',d:'#9fc9ff',e:'#b89fff'}};class S{constructor(){this.r()}r(){this.x=Math.random()*w;this.y=Math.random()*h;this.z=Math.random()*3+0.5;this.br=Math.random()*1.5+0.3;this.rd=this.br*this.z;this.ts=Math.random()*0.02+0.005;this.to=Math.random()*Math.PI*2;const k=Object.keys(C.col);this.c=C.col[k[Math.floor(Math.random()*k.length)]];this.vx=(Math.random()-0.5)*0.05;this.vy=(Math.random()-0.5)*0.05}u(t){this.x+=this.vx;this.y+=this.vy;this.dx=this.x+(mx-w/2)*C.p*this.z;this.dy=this.y+(my-h/2)*C.p*this.z;const tw=Math.sin(t*this.ts+this.to);this.cr=this.rd*(0.7+tw*0.3);this.op=0.5+tw*0.5;if(this.x<-10)this.x=w+10;if(this.x>w+10)this.x=-10;if(this.y<-10)this.y=h+10;if(this.y>h+10)this.y=-10}d(){x.beginPath();x.arc(this.dx,this.dy,this.cr,0,Math.PI*2);x.fillStyle=this.c;x.globalAlpha=this.op;x.fill();if(this.br>1.2){x.beginPath();x.arc(this.dx,this.dy,this.cr*3,0,Math.PI*2);const g=x.createRadialGradient(this.dx,this.dy,0,this.dx,this.dy,this.cr*3);g.addColorStop(0,this.c);g.addColorStop(1,'transparent');x.fillStyle=g;x.globalAlpha=this.op*0.3;x.fill()}x.globalAlpha=1}}function dc(){for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++){const dx=s[i].dx-s[j].dx,dy=s[i].dy-s[j].dy,d=Math.sqrt(dx*dx+dy*dy);if(d<C.d){x.beginPath();x.moveTo(s[i].dx,s[i].dy);x.lineTo(s[j].dx,s[j].dy);x.strokeStyle=C.col.b;x.globalAlpha=(1-d/C.d)*C.o;x.lineWidth=0.5;x.stroke();x.globalAlpha=1}}}function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;if(s.length===0)for(let i=0;i<C.n;i++)s.push(new S)}let t=0;function an(){if(!v){a=requestAnimationFrame(an);return}x.clearRect(0,0,w,h);t++;s.forEach(s=>{s.u(t);s.d()});dc();a=requestAnimationFrame(an)}window.addEventListener('resize',rz);window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});document.addEventListener('visibilitychange',()=>{v=!document.hidden});rz();an})();
-    document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('back-to-top');window.addEventListener('scroll',()=>{b.classList.toggle('visible',window.scrollY>400)});b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))});
-  </script>
+<!-- D-2 -->
+<section class="nivel-section" id="d2">
+  <div class="nh">
+    <div class="nh-orb">🪱</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-2</span>
+      <h2 class="nh-nombre">Larva / Parásito Energético</h2>
+      <p class="nh-tagline">Proto-impulso de subsistencia. Nimeo cristalizado con hambre.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -800 a -8K</span>
+        <span class="nh-dato">Peligrosidad: P-1/P-2</span>
+        <span class="nh-dato">Origen: Nimeos cristalizados</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d2','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d2','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d2','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d2','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d2-naturaleza">
+    <div class="blq">
+      <p>Aquí comienza algo cualitativamente diferente: la larva sí tiene un tipo rudimentario de impulso, aunque no de consciencia racional. Es una forma-pensamiento densa que se generó a partir de emociones negativas repetidas e intensas.</p>
+      <p>En El Ser Uno se comprende que los nimeos distorsionados — unidades de pensamiento-emoción cargadas negativamente — cuando se acumulan con suficiente intensidad y repetición, adquieren cohesión propia. La larva es nimeo cristalizado con impulso de auto-perpetuación.</p>
+      <p>Funciona como un organismo simple: busca lo que necesita para sobrevivir. Se adhiere donde hay vibración compatible — miedo crónico, ira reprimida, tristeza profunda. No elige racionalmente; simplemente "cae" donde la resonancia es correcta, como un parásito biológico que solo puede vivir en cierto pH.</p>
+      <p>Su mecanismo más peligroso: amplifica la emoción que la generó. Si la persona tiene miedo, la larva lo intensifica porque eso es su alimento. Puede confundirse con trastornos emocionales crónicos sin causa aparente.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d2-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Fatiga crónica, dolores migratorios sin causa orgánica, sensación de succión de energía vital, náuseas en contextos emocionales.</li>
+        <li><strong>Cuerpo Etérico:</strong> Punto de anclaje principal. Se adhiere al etérico en zonas de debilidad — chakras dañados, heridas energéticas antiguas. Reduce el flujo de prana.</li>
+        <li><strong>Cuerpo Astral:</strong> Amplificación de la emoción densa predominante. La persona siente que "no puede salir" del estado emocional aunque lo intente conscientemente.</li>
+        <li><strong>Cuerpo Mental:</strong> Pensamientos recurrentes vinculados a la emoción densa. Bucles mentales que refuerzan el estado del astral.</li>
+        <li><strong>Cuerpo Causal:</strong> Sin efecto directo. Si la larva persiste años, puede dejar marca en el causal como patrón de vulnerabilidad reencarnativa.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d2-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Negro radiestésico:</strong> Vibración principal. El péndulo gira antihorario con fuerza media.</li>
+        <li><strong>Verde Negativo débil:</strong> Las larvas más desarrolladas comienzan a resonar en el límite inferior del Verde Negativo — señal de que han adquirido más masa energética.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">Detectable con Péndulo Universal. La amplitud del giro antihorario indica el tamaño de la larva. Una larva bien desarrollada puede hacer girar el péndulo con fuerza considerable.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d2-protocolo">
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Proteger al operador con escudo de Luz Dorada antes de actuar.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Invocar Llama Violeta y Rayo Azul de protección sobre el espacio y la persona.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Ordenar a la larva que se disuelva en Luz bajo autoridad del Logos Planetario.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Sellar el punto de anclaje en el cuerpo etérico con cuarzo transparente programado.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Identificar y abordar la emoción que generó la larva — sin trabajar la causa, la larva puede regenerarse.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-3 -->
+<section class="nivel-section" id="d3">
+  <div class="nh">
+    <div class="nh-orb">🌿</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-3</span>
+      <h2 class="nh-nombre">Elemental Corrompido</h2>
+      <p class="nh-tagline">Consciencia natural desviada. Guardián que perdió su norte.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -8K a -30K</span>
+        <span class="nh-dato">Peligrosidad: P-2/P-3</span>
+        <span class="nh-dato">Origen: Naturaleza distorsionada</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d3','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d3','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d3','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d3','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d3-naturaleza">
+    <div class="blq">
+      <p>Los elementales son seres propios de los reinos de la naturaleza con consciencia propia pero sin libre albedrío en el sentido humano. Son los constructores y mantenedores de los procesos naturales — tierra, agua, fuego, aire.</p>
+      <p>Un elemental corrompido es uno que ha sido desviado de su función original por acumulación prolongada de energía densa humana: contaminación emocional de espacios durante décadas, destrucción de ecosistemas, rituales oscuros realizados en lugares naturales.</p>
+      <p>En El Ser Uno, cuando la humanidad distorsiona un entorno natural profundamente, los elementales que lo habitan pueden "enfermar" — perder su orientación hacia la Luz y quedar atrapados en patrones de distorsión. No actúan con maldad deliberada — reaccionan desde el daño que han recibido.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d3-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Enfermedades persistentes vinculadas al elemento del elemental (tierra→huesos, agua→riñones/linfa, fuego→inflamaciones, aire→pulmones). Accidentes repetidos.</li>
+        <li><strong>Cuerpo Etérico:</strong> Fugas de prana en las zonas del cuerpo correspondientes al elemento afectado. Sensación de "frío interno" que no responde al calor físico.</li>
+        <li><strong>Cuerpo Astral:</strong> Irritabilidad, sensación de amenaza sin objeto, miedo ambiental difuso especialmente en el espacio afectado.</li>
+        <li><strong>Cuerpo Mental:</strong> Pensamientos intrusivos relacionados con el lugar. Incapacidad de concentrarse en espacios infestados.</li>
+        <li><strong>Cuerpo Causal:</strong> Sin efecto directo salvo exposición muy prolongada (años de residencia en el lugar).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d3-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Verde Negativo débil:</strong> Los elementales corrompidos vibran en el límite entre el negro y el Verde Negativo del espectro de Chaumery-Bélizal. Esta es la zona que Chaumery describió como "ondas nocivas" de origen telúrico.</li>
+        <li><strong>Negro radiestésico:</strong> Los elementales de tierra corrompidos resuenan más en esta zona. Los de fuego tienden al Verde Negativo.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">Notable: los elementales corrompidos pueden distorsionar la propia medición radiestésica en el lugar. Se recomienda medir desde el exterior del espacio afectado y luego internamente para comparar.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d3-protocolo">
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Invocar al Señor de los Elementales correspondiente al elemento afectado (tierra, agua, fuego o aire).</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Solicitar con compasión que el elemental sea reconocido, sanado y devuelto a su reino en Luz.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Aplicar Llama Violeta en todo el espacio afectado. Agua con sal marina en los cuatro rincones.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Colocar turmalina negra en los puntos cardinales del espacio para sellar y proteger.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Cuando sea posible, sanar también la causa ambiental que corrompió al elemental (limpieza, plantas vivas, sonido armónico).</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-4 -->
+<section class="nivel-section" id="d4">
+  <div class="nh">
+    <div class="nh-orb">🕸</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-4</span>
+      <h2 class="nh-nombre">Egregor Negativo</h2>
+      <p class="nh-tagline">Creación colectiva que devora a sus creadores.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -30K a -80K</span>
+        <span class="nh-dato">Peligrosidad: P-3</span>
+        <span class="nh-dato">Origen: Creación grupal colectiva</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d4','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d4','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d4','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d4','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d4-naturaleza">
+    <div class="blq">
+      <p>El egregor es cualitativamente distinto a los anteriores: es una entidad colectiva, creada no por un individuo sino por un grupo a través de emociones, creencias o rituales compartidos e intensos durante tiempo prolongado.</p>
+      <p>La paradoja del egregor negativo: se alimenta del mismo grupo que lo creó. Una vez que adquiere suficiente masa energética, deja de ser un producto del grupo y se convierte en algo que controla al grupo, perpetuando los patrones que lo generaron. Sus miembros sienten que "así son las cosas" sin percibir que están siendo dirigidos por su propia creación.</p>
+      <p>Opera principalmente sobre la mente colectiva: genera pensamiento grupal rígido, incapacidad de cuestionar dogmas, persecución de quienes se salen del patrón, lealtades ciegas que sobrepasan el propio bienestar.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d4-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Enfermedades psicosomáticas grupales — miembros de la misma organización o familia que comparten síntomas similares sin causa genética.</li>
+        <li><strong>Cuerpo Etérico:</strong> El egregor "toca" el etérico a través del chakra del plexo solar principalmente. Sensación de obligación, deuda o pertenencia compulsiva.</li>
+        <li><strong>Cuerpo Astral:</strong> Miedo a la exclusión, culpa si se cuestionan los valores del grupo, euforia colectiva artificial durante rituales o reuniones.</li>
+        <li><strong>Cuerpo Mental:</strong> Rigidez de pensamiento. Incapacidad de considerar perspectivas fuera del marco del grupo. Pensamiento binario extremo.</li>
+        <li><strong>Cuerpo Causal:</strong> Puede dejar marcas kármicas grupales que se transmiten a siguientes encarnaciones como "pertenencia obligatoria" a cierto linaje o sistema de creencias.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d4-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Verde Negativo medio:</strong> Los egregores negativos bien establecidos vibran firmemente en el Verde Negativo del espectro C-B. Su acción sobre las células humanas —deshidratación energética de los cuerpos sutiles— es análoga a lo que Chaumery describió para el V- sobre tejidos físicos.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">Los egregores son difíciles de detectar con péndulo individual porque el operador puede estar dentro del campo del egregor. Siempre medir desde fuera del grupo o con un testigo físico del grupo, no del operador.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d4-protocolo">
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Identificar el grupo que generó el egregor y realizar desconexión energética de la persona afectada.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Invocar Arcángel Miguel para corte de cuerdas colectivas entre la persona y el egregor.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Decreto de desintegración del egregor en nombre del Cristo Cósmico para quienes han salido del grupo.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Trabajo con Llama Violeta extendido — mínimo 7 días consecutivos para limpiar los residuos del astral colectivo.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Acompañar a la persona a revisar sus asociaciones, lealtades y sistemas de creencias vinculados al grupo.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-5 -->
+<section class="nivel-section" id="d5">
+  <div class="nh">
+    <div class="nh-orb">👤</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-5</span>
+      <h2 class="nh-nombre">Ser Humano Desencarnado</h2>
+      <p class="nh-tagline">Alma atrapada entre dos mundos. El único que puede ser rescatado.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -5K a -50K</span>
+        <span class="nh-dato">Peligrosidad: P-2 a P-4</span>
+        <span class="nh-dato">Origen: Alma sin transición completa</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d5','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d5','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d5','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d5','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d5-naturaleza">
+    <div class="blq">
+      <p>Este nivel es único porque fue un ser humano. Al morir, el proceso natural es que el alma migre hacia los planos correspondientes a su nivel de consciencia. Sin embargo, algunos quedan atrapados en el plano astral bajo por apego emocional intenso al mundo físico, muerte en estado de ira o venganza, o muerte traumática y súbita.</p>
+      <p>En El Ser Uno, estos seres no han completado el ciclo de transición. Siguen "viviendo" en el plano astral bajo con la misma psicología distorsionada que tenían en vida. Algunos no saben que están muertos.</p>
+      <p>Son los únicos de esta jerarquía que pueden ser ayudados a evolucionar con relativa facilidad. A diferencia de entidades puras de oscuridad, conservan su humanidad y pueden responder a compasión, oración y guía espiritual.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d5-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Síntomas que "imitan" enfermedades o hábitos del desencarnado. La persona adopta inconscientemente patrones de vida del ser adherido.</li>
+        <li><strong>Cuerpo Etérico:</strong> El desencarnado se adhiere al etérico para "sentir" el mundo físico que perdió. Produce drenaje de vitalidad significativo.</li>
+        <li><strong>Cuerpo Astral:</strong> Emociones ajenas que la persona vive como propias — tristeza, ira, nostalgia, miedo pertenecientes al desencarnado.</li>
+        <li><strong>Cuerpo Mental:</strong> Pensamientos, voces o impulsos que el receptor reconoce como "no míos". Cambios de opinión bruscos e inexplicables.</li>
+        <li><strong>Cuerpo Causal:</strong> Si hay vínculo kármico previo entre el vivo y el desencarnado, la adherencia puede tener raíz causal que requiere resolución de deuda.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d5-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Negro a Verde Negativo:</strong> El rango varía según el estado del desencarnado. Un alma confundida pero no maligna puede estar en el negro; una con intención agresiva puede alcanzar el Verde Negativo medio.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">Los desencarnados son detectables por el péndulo con giro diferenciado: más "irregular" que las entidades puras, porque conservan la psicología humana con sus contradicciones. El péndulo puede oscilar entre horario y antihorario.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d5-protocolo">
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Hablar internamente con el ser, reconocer su presencia con compasión. No confrontar con autoridad sino invitar con amor.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Invocar guías y ángeles del ser desencarnado para conducirlo a su plano correspondiente.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Solicitar al Logos Planetario que se encargue de su evolución y aprendizaje en los planos internos.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Aplicar Llama Violeta para liberar el anclaje emocional entre el desencarnado y la persona viva.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Enviar luz y oración por el alma del ser desencarnado durante 3 días consecutivos para afianzar su tránsito.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-6 -->
+<section class="nivel-section" id="d6">
+  <div class="nh">
+    <div class="nh-orb">👁</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-6</span>
+      <h2 class="nh-nombre">Entidad Astral Inteligente</h2>
+      <p class="nh-tagline">Voluntad propia. Nunca fue humana. Elige a sus huéspedes.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -80K a -250K</span>
+        <span class="nh-dato">Peligrosidad: P-4 Alto</span>
+        <span class="nh-dato">Origen: Raza de antimateria</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d6','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d6','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d6','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d6','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d6-naturaleza">
+    <div class="blq">
+      <p>Aquí hay un salto cualitativo fundamental: la entidad D-6 nunca fue humana. Es un ser del plano astral bajo con consciencia propia, voluntad e inteligencia operativa. No actúa por impulso ni por inercia — actúa con propósito calculado.</p>
+      <p>Selecciona a sus huéspedes. Busca personas con fisuras específicas en sus cuerpos sutiles — traumas sin sanar, contratos kármicos abiertos, adicciones, prácticas espirituales sin protección. Evalúa la vulnerabilidad antes de adherirse.</p>
+      <p>Su capacidad más peligrosa: puede imitar la voz interna de la persona con tanta precisión que el huésped cree que esos pensamientos son propios. A diferencia del desencarnado, no hay momentos de "voz que reconozco como ajena" — la entidad D-6 habla exactamente como tú.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d6-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Enfermedades crónicas sin diagnóstico claro, cambios físicos (peso, postura, expresión facial), compulsiones corporales inexplicables.</li>
+        <li><strong>Cuerpo Etérico:</strong> Implantes etéricos en puntos estratégicos — especialmente en la nuca, plexo solar y chakra raíz. Bloqueo severo del flujo de prana.</li>
+        <li><strong>Cuerpo Astral:</strong> Distorsión emocional profunda. La persona puede experimentar cambios de personalidad, incapacidad de sentir amor genuino, apegos destructivos intensos.</li>
+        <li><strong>Cuerpo Mental:</strong> La entidad habita el cuerpo mental. Pensamientos de sabotaje, blasfemia espiritual, autoengaño sistemático. La persona racionaliza conductas destructivas con argumentos elaborados.</li>
+        <li><strong>Cuerpo Causal:</strong> Puede acceder al causal si hay contratos kármicos abiertos. Manipula la memoria causal para reforzar patrones de victimización o culpa transgeneracional.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d6-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Verde Negativo zona alta:</strong> Las entidades D-6 vibran firmemente en el Verde Negativo de Chaumery-Bélizal. Esta es la vibración que el propio Chaumery describió como capaz de "momificar" — la entidad literalmente deshidrata energéticamente los cuerpos sutiles del huésped.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">El péndulo gira antihorario con fuerza consistente y regular — señal de inteligencia. Las entidades D-6 pueden intentar bloquear la medición misma. Si el péndulo se "congela" sin razón, es una señal diagnóstica en sí misma.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d6-protocolo">
+    <div class="alerta">Nivel P-4: El operador debe tener su propio Bovis por encima de 25.000 y protección activa establecida antes de iniciar. La entidad puede contraatacar si hay fisura en el aura del operador.</div>
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Protección máxima del operador: escudo de Luz Dorada en todos los cuerpos sutiles. Verificar con péndulo antes de continuar.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Invocar al Cristo Cósmico y Hermanos Mayores como autoridad superior.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Ordenar a la entidad que cese toda actividad y se entregue a la Luz para su reciclaje o transformación.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Corte de cuerdas con Arcángel Miguel en todos los puntos de anclaje identificados con péndulo.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Reclamación de fragmentos de alma robados y reintegración con Luz Dorada.</span></div>
+        <div class="proto-item"><span class="proto-num">06</span><span class="proto-desc">Identificar y cerrar la puerta de entrada — sin ello, otra entidad puede ocupar el espacio dejado.</span></div>
+        <div class="proto-item"><span class="proto-num">07</span><span class="proto-desc">Seguimiento a los 7, 14 y 21 días con nueva medición Bovis.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-7 -->
+<section class="nivel-section" id="d7">
+  <div class="nh">
+    <div class="nh-orb">⬡</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-7</span>
+      <h2 class="nh-nombre">Arconte de Rango Menor</h2>
+      <p class="nh-tagline">Inteligencia estratégica. Opera sobre linajes enteros durante generaciones.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -250K a -600K</span>
+        <span class="nh-dato">Peligrosidad: P-5 Extremo</span>
+        <span class="nh-dato">Origen: Ayapliano distorsionado</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d7','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d7','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d7','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d7','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d7-naturaleza">
+    <div class="blq">
+      <p>Los Arcontes son una categoría cualitativamente distinta a todo lo anterior. No son entidades "más grandes" — son seres de otra dimensión de consciencia, que operan desde el 4.º y 5.º plano denso con conocimiento profundo de las leyes universales que usan de forma invertida.</p>
+      <p>La diferencia crítica con D-6: una entidad actúa sobre una persona. Un Arconte D-7 actúa sobre una familia entera durante generaciones. Manipula el karma familiar, coloca implantes etéricos en la línea ancestral y asegura que ciertos patrones de distorsión se transmitan de padres a hijos como si fueran "rasgos de personalidad".</p>
+      <p>Son los ejecutores operativos de la jerarquía arcóntica. Tienen autonomía táctica pero responden a niveles superiores. Conocen el sistema kármico y lo manipulan para mantener almas en ciclos de deuda.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d7-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> Enfermedades hereditarias de componente energético, patrones de accidente o muerte prematura que se repiten en el árbol genealógico.</li>
+        <li><strong>Cuerpo Etérico:</strong> Implantes etéricos profundos — no superficiales como D-6. Trabajan sobre la propia matriz etérica, distorsionando el molde que organiza el cuerpo físico.</li>
+        <li><strong>Cuerpo Astral:</strong> Patrones emocionales transgeneracionales: violencia, abandono, traición, que la persona vive como "destino" sin reconocer su origen externo.</li>
+        <li><strong>Cuerpo Mental:</strong> Bloqueo del acceso a los Registros Akáshicos. Resistencia extrema a la información espiritual genuina. La persona puede sentir rechazo irracional a ciertas enseñanzas de Luz.</li>
+        <li><strong>Cuerpo Causal:</strong> Manipulación directa de registros kármicos. Crea "contratos falsos" en el causal que la persona honra vida tras vida sin haber sido libremente elegidos.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d7-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Verde Negativo extremo:</strong> Los Arcontes menores operan en el límite superior del Verde Negativo medible. La fase eléctrica del V- que Chaumery describió como causante de procesos cancerosos es análoga energéticamente a la acción arcóntica sobre el cuerpo causal.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">Advertencia: los Arcontes pueden distorsionar activamente la medición radiestésica. Si el péndulo da lecturas contradictorias o el operador siente confusión mental súbita durante la medición, esto es una señal diagnóstica de presencia arcóntica.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d7-protocolo">
+    <div class="alerta">Nivel P-5 EXTREMO: No intervenir sin respaldo de Jerarquía de Luz completamente establecido. El Arconte puede influir en el operador durante días después de la sesión.</div>
+    <div class="blq">
+      <div class="blq-t">Protocolo de Extracción</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Invocar al Logos Planetario, Hermanos Mayores y Cristo Cósmico. Establecer campo de Luz Dorada de 12 capas.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Decreto de desanclaje arcóntico bajo autoridad cósmica — no basta la autoridad individual del operador.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Corte de cuerdas, implantes etéricos y contratos kármicos falsos en todos los planos y en todos los miembros afectados del linaje.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Sellado con Llama Violeta extendida y Rayo Crístico. Asignar custodios de luz permanentes.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Trabajo de Constelaciones Familiares complementario para sanar el linaje desde el plano psicológico-energético.</span></div>
+        <div class="proto-item"><span class="proto-num">06</span><span class="proto-desc">Sesiones de consolidación a los 21 días y 3 meses. Medición Bovis semanal del consultante.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-8/9 -->
+<section class="nivel-section" id="d89">
+  <div class="nh">
+    <div class="nh-orb">◉</div>
+    <div class="nh-meta">
+      <span class="nh-codigo">Nivel D-8/9</span>
+      <h2 class="nh-nombre">Arconte Superior / Señor de la Sombra</h2>
+      <p class="nh-tagline">Consciencia cósmica invertida. Opera sobre civilizaciones enteras.</p>
+      <div class="nh-datos">
+        <span class="nh-dato">Bovis: -600K a -∞</span>
+        <span class="nh-dato">Peligrosidad: P-5 Máximo</span>
+        <span class="nh-dato">Origen: Ayapliano Creador en antimateria</span>
+      </div>
+    </div>
+  </div>
+  <div class="ctabs">
+    <button class="ctab on" onclick="showTab('d89','naturaleza',this)">Naturaleza</button>
+    <button class="ctab" onclick="showTab('d89','cuerpos',this)">Cuerpos Sutiles</button>
+    <button class="ctab" onclick="showTab('d89','cb',this)">Chaumery-Bélizal</button>
+    <button class="ctab" onclick="showTab('d89','protocolo',this)">Protocolo</button>
+  </div>
+  <div class="cpanel on" id="d89-naturaleza">
+    <div class="blq">
+      <p>Son seres de inteligencia cósmica que operan desde planos que trascienden lo que la consciencia humana promedio puede percibir. En El Ser Uno se describen como Ayaplianos Creadores que en un punto de la historia cósmica eligieron conscientemente el camino de la antimateria — no por ignorancia sino con pleno conocimiento.</p>
+      <p>La paradoja fundamental: los Señores de la Sombra no son el error del universo — son la polaridad necesaria que mantiene el campo de libre albedrío en el que las almas pueden elegir y evolucionar. Sin embargo, mientras la humanidad no ha alcanzado el nivel de consciencia necesario para integrar esa polaridad, su presencia resulta distorsionante y debe ser contenida.</p>
+      <p>No operan sobre individuos. No huyen de la luz como las entidades menores. La rodean, la infiltran y la distorsionan desde adentro. Por eso las enseñanzas espirituales más poderosas han sido históricamente infiltradas y deformadas a través del tiempo.</p>
+      <p>Razas en D-9. En este nivel se ubican también dos razas estelares que se volcaron a la oscuridad: los Anunnaki y los <a href="antarianos.html" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold)">Antarianos</a>. Más detalle en <a href="razas_oscuridad_ascension_gaia.html" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold)">Razas de Oscuridad</a>.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d89-cuerpos">
+    <div class="blq">
+      <div class="blq-t">Efecto en los Cuerpos Sutiles</div>
+      <ul class="lista-simple">
+        <li><strong>Cuerpo Físico:</strong> No actúan directamente sobre individuos. El efecto es colectivo: epidemias, guerras, hambrunas como consecuencia de la distorsión de la rejilla planetaria.</li>
+        <li><strong>Cuerpo Etérico:</strong> Distorsión de la rejilla etérica planetaria. Afecta a millones simultáneamente al bajar la vibración general del campo etérico colectivo.</li>
+        <li><strong>Cuerpo Astral:</strong> Alimentan el astral colectivo de la humanidad con miedo, guerra, división. Operan sobre la noosfera emocional de la especie.</li>
+        <li><strong>Cuerpo Mental:</strong> Distorsión de la memoria akáshica colectiva. Borran o deforman el conocimiento espiritual acumulado de la humanidad entre ciclos de civilización.</li>
+        <li><strong>Cuerpo Causal:</strong> Acceso al causal colectivo de razas enteras. Pueden imprimir patrones kármicos civilizacionales que se perpetúan por milenios.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cpanel" id="d89-cb">
+    <div class="blq">
+      <div class="blq-t">Espectro Chaumery-Bélizal</div>
+      <ul class="lista-simple">
+        <li><strong>Más allá del espectro medible:</strong> Los Arcontes superiores operan en frecuencias que trascienden el espectro de 12 vibraciones de Chaumery-Bélizal. El péndulo humano no puede medirlos directamente. Lo que se detecta son sus efectos: la distorsión que producen en el campo medible.</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.9rem;color:var(--muted2)">Técnica indirecta: medir el Bovis de la rejilla energética del lugar (no de un ser específico). Si la rejilla muestra valores extremadamente negativos sin causa local identificable, puede indicar influencia arcóntica superior. También: medir la coherencia del propio operador antes y después de intentar la detección.</p>
+    </div>
+  </div>
+  <div class="cpanel" id="d89-protocolo">
+    <div class="alerta">🔴 Nivel de máxima densidad. No abordar individualmente. Requiere trabajo grupal de operadores de alta vibración y respaldo directo de Consejo de los Doce y Logos Solar.</div>
+    <div class="blq">
+      <div class="blq-t">Protocolo de Contención</div>
+      <div class="proto-lista">
+        <div class="proto-item"><span class="proto-num">01</span><span class="proto-desc">Invocar al Consejo de los Doce, Logos Solar y Hermanos Mayores de mayor rango. No trabajar en solitario.</span></div>
+        <div class="proto-item"><span class="proto-num">02</span><span class="proto-desc">Rituales de protección grupal de mínimo 3 días antes de cualquier intervención directa.</span></div>
+        <div class="proto-item"><span class="proto-num">03</span><span class="proto-desc">Decreto colectivo bajo autoridad del Padre-Madre Creador para contención — no eliminación, sino contención y limitación de acción.</span></div>
+        <div class="proto-item"><span class="proto-num">04</span><span class="proto-desc">Trabajo de elevación de la rejilla energética planetaria como estrategia de largo plazo — es la respuesta más efectiva.</span></div>
+        <div class="proto-item"><span class="proto-num">05</span><span class="proto-desc">Trabajo continuo de 40 días para asegurar estabilización del campo. Monitoreo Bovis semanal durante 3 meses.</span></div>
+        <div class="proto-item"><span class="proto-num">06</span><span class="proto-desc">La respuesta individual más poderosa: elevar la propia vibración Bovis de forma sostenida. Un campo de consciencia elevado es el único escudo real ante esta jerarquía.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="principio-final">
+  <blockquote>
+    "Todos estos niveles comparten una sola naturaleza fundamental:<br>
+    se alimentan de nimeos distorsionados.<br>
+    La diferencia entre niveles no es solo de poder<br>
+    sino de sofisticación en la extracción."
+  </blockquote>
+  <cite>— Principio Unificador · El Ser Uno</cite>
+</section>
+
+<button id="back-to-top" title="Volver arriba">↑</button>
+
+<footer>El Ser Uno · Jerarquía de Seres de Oscuridad</footer>
+
+<script>
+function showTab(nivel, tab, btn) {
+  document.querySelectorAll(`#${nivel} .ctab`).forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll(`#${nivel} .cpanel`).forEach(p => p.classList.remove('on'));
+  const el = document.getElementById(`${nivel}-${tab}`);
+  if (el) el.classList.add('on');
+}
+
+function scrollTo(id, btn) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.snav-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+const sections = ['d1','d2','d3','d4','d5','d6','d7','d89'];
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      document.querySelectorAll('.snav-btn').forEach(b => b.classList.remove('on'));
+      const btn = document.querySelector(`.snav-btn[onclick*="${id}"]`);
+      if (btn) btn.classList.add('on');
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) obs.observe(el);
+});
+
+(function(){
+  const c = document.getElementById('cosmos');
+  if (!c) return;
+  const x = c.getContext('2d');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { c.style.display = 'none'; return; }
+  let w, h, s = [], a, mx = 0, my = 0, v = true;
+  const C = { n: 180, d: 120, o: 0.15, p: 0.02, col: { a: '#eef3ff', b: '#d4af37', c: '#f2dfa0', d: '#9fc9ff', e: '#b89fff' } };
+  class S { constructor() { this.r(); }
+    r() {
+      this.x = Math.random() * w; this.y = Math.random() * h;
+      this.z = Math.random() * 3 + 0.5;
+      this.br = Math.random() * 1.5 + 0.3;
+      this.rd = this.br * this.z;
+      this.ts = Math.random() * 0.02 + 0.005;
+      this.to = Math.random() * Math.PI * 2;
+      const k = Object.keys(C.col);
+      this.c = C.col[k[Math.floor(Math.random() * k.length)]];
+      this.vx = (Math.random() - 0.5) * 0.05;
+      this.vy = (Math.random() - 0.5) * 0.05;
+    }
+    u(t) {
+      this.x += this.vx; this.y += this.vy;
+      this.dx = this.x + (mx - w / 2) * C.p * this.z;
+      this.dy = this.y + (my - h / 2) * C.p * this.z;
+      const tw = Math.sin(t * this.ts + this.to);
+      this.cr = this.rd * (0.7 + tw * 0.3);
+      this.op = 0.5 + tw * 0.5;
+      if (this.x < -10) this.x = w + 10; if (this.x > w + 10) this.x = -10;
+      if (this.y < -10) this.y = h + 10; if (this.y > h + 10) this.y = -10;
+    }
+    d() {
+      x.beginPath(); x.arc(this.dx, this.dy, this.cr, 0, Math.PI * 2);
+      x.fillStyle = this.c; x.globalAlpha = this.op; x.fill();
+      if (this.br > 1.2) {
+        x.beginPath(); x.arc(this.dx, this.dy, this.cr * 3, 0, Math.PI * 2);
+        const g = x.createRadialGradient(this.dx, this.dy, 0, this.dx, this.dy, this.cr * 3);
+        g.addColorStop(0, this.c); g.addColorStop(1, 'transparent');
+        x.fillStyle = g; x.globalAlpha = this.op * 0.3; x.fill();
+      }
+      x.globalAlpha = 1;
+    }
+  }
+  function dc() {
+    for (let i = 0; i < s.length; i++)
+      for (let j = i + 1; j < s.length; j++) {
+        const dx = s[i].dx - s[j].dx, dy = s[i].dy - s[j].dy, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < C.d) {
+          x.beginPath(); x.moveTo(s[i].dx, s[i].dy); x.lineTo(s[j].dx, s[j].dy);
+          x.strokeStyle = C.col.b; x.globalAlpha = (1 - d / C.d) * C.o; x.lineWidth = 0.5; x.stroke(); x.globalAlpha = 1;
+        }
+      }
+  }
+  function rz() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; if (s.length === 0) for (let i = 0; i < C.n; i++) s.push(new S()); }
+  let t = 0;
+  function an() {
+    if (!v) { a = requestAnimationFrame(an); return; }
+    x.clearRect(0, 0, w, h); t++;
+    s.forEach(s => { s.u(t); s.d(); });
+    dc();
+    a = requestAnimationFrame(an);
+  }
+  window.addEventListener('resize', rz);
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('visibilitychange', () => { v = !document.hidden; });
+  rz(); an();
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => { b.classList.toggle('visible', window.scrollY > 400); });
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+});
+</script>
 </body>
 </html>
